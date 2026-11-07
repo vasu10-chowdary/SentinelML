@@ -27,9 +27,35 @@ from typing import List, Dict, Optional, Callable
 from dataclasses import dataclass, field
 
 from scanner.filesystem_scanner import FilesystemScanner, ScanStats as FilesystemStats
-from scanner.live_scanner import LiveScanner
+from scanner.live_scanner import LiveScanner, FEATURE_NAMES, ENTROPY_HIGH_THRESHOLD
 
 log = logging.getLogger("sentinel.scanner.engine")
+
+# Independent behavioral indicators required before a borderline model
+# probability may be presented as WARNING. A probability alone is not evidence
+# on live hosts: the frozen model was trained on synthetic Gaussians whose
+# benign ranges do not match real Windows telemetry (for example, system-wide
+# handle and crypto-DLL counts are one to two orders of magnitude higher in
+# reality than in training), so clean hosts sit near the 0.50 boundary.
+# suspicious_process_count is deliberately excluded: routine system activity
+# (msiexec, rundll32, update helpers) triggers it on healthy hosts, so it is
+# not independent evidence. The model still consumes it as feature [1].
+WARNING_CORROBORATING_THRESHOLDS = {
+    "high_entropy_region_count": 1,
+    "malfind_injection_count": 1,
+    "cmd_vssadmin_count": 1,
+    "defender_tampering_count": 1,
+    "unsigned_module_count": 1,
+}
+
+
+def _feature_vector_as_dict(features) -> Dict[str, float]:
+    """Map a (1, 19) model input row to its named feature values."""
+    try:
+        row = features[0]
+        return {name: float(row[i]) for i, name in enumerate(FEATURE_NAMES)}
+    except Exception:
+        return {}
 
 
 class ScanState(Enum):
@@ -104,6 +130,12 @@ class ScanResult:
     telemetry_coverage_ratio: float = 1.0
     is_inconclusive: bool = False
     inconclusive_reason: str = ""
+    # Per-process evidence for the behavioural features that drive the
+    # WARNING gate: feature name -> list of {feature, pid, name, exe,
+    # signature_status, signer, reason}. Additive; a scan with no findings
+    # simply has an empty mapping.
+    detection_evidence: Dict[str, List[dict]] = field(default_factory=dict)
+    signature_verifier_state: str = ""
     
     def was_successful(self) -> bool:
         """
@@ -143,6 +175,25 @@ class ScanResult:
         if self.state in (ScanState.INCONCLUSIVE, ScanState.LIMITED_COVERAGE) or getattr(self, "is_inconclusive", False):
             reason = getattr(self, "inconclusive_reason", "") or "Incomplete sensor coverage across platform telemetry."
             missing_count = len(getattr(self, "missing_features", []))
+            if missing_count:
+                description = (
+                    f"Safety assessment inconclusive: {reason} "
+                    "Zero-filled sensors prevent validated clean certification."
+                )
+                disclosures = [
+                    f"Platform Sensor Limitation: {missing_count} of 19 behavioral telemetry sensors are unavailable on non-Windows platforms.",
+                    "Model Validation Boundary: 19-feature Random Forest model requires full telemetry schema for confident classification.",
+                    "Integrity Contract: Non-Windows hosts or partial sensor scans are never certified as definitively SAFE."
+                ]
+                scope = "Telemetry Coverage Restricted / Platform Disparity"
+            else:
+                description = f"Safety assessment inconclusive: {reason}"
+                disclosures = [
+                    "Model Support Boundary: The frozen model's synthetic training distribution does not fully match live host telemetry.",
+                    "Evidence Contract: A borderline model probability without independent behavioral indicators is reported as neither a threat nor a clean host.",
+                    "Integrity Contract: Unsupported model output is withheld, never converted to SAFE."
+                ]
+                scope = "Model Output Outside Validated Distribution"
             return {
                 "level": "INCONCLUSIVE",
                 "tag": "INCONCLUSIVE — LIMITED COVERAGE",
@@ -157,13 +208,9 @@ class ScanResult:
                 "is_simulation": is_sim,
                 "is_borderline": False,
                 "borderline_note": "",
-                "scope_description": "Telemetry Coverage Restricted / Platform Disparity",
-                "description": f"Safety assessment inconclusive: {reason} Zero-filled sensors prevent validated clean certification.",
-                "disclosures": [
-                    f"Platform Sensor Limitation: {missing_count} of 19 behavioral telemetry sensors are unavailable on non-Windows platforms.",
-                    "Model Validation Boundary: 19-feature Random Forest model requires full telemetry schema for confident classification.",
-                    "Integrity Contract: Non-Windows hosts or partial sensor scans are never certified as definitively SAFE."
-                ]
+                "scope_description": scope,
+                "description": description,
+                "disclosures": disclosures,
             }
 
 # 1. Non-success / incomplete states
@@ -511,8 +558,37 @@ class ScanEngine:
                 result.state = ScanState.THREAT_DETECTED
                 log.warning("THREAT DETECTED: %.2f probability", result.ml_probability)
             elif result.threat_level == "WARNING" or result.ml_probability >= 0.5:
-                result.state = ScanState.THREAT_DETECTED
-                log.info("WARNING: Suspicious activity detected (%.2f)", result.ml_probability)
+                corroboration = self._warning_corroboration(result)
+                if corroboration:
+                    result.state = ScanState.THREAT_DETECTED
+                    log.info(
+                        "WARNING: Suspicious activity detected (%.2f; evidence: %s)",
+                        result.ml_probability, ", ".join(corroboration),
+                    )
+                elif getattr(result, "is_simulation", False) or result.scan_origin == "CONTROLLED_SIMULATION":
+                    # Sandbox simulations are deliberately synthesised; the
+                    # live-telemetry support check does not apply to them.
+                    result.state = ScanState.THREAT_DETECTED
+                    log.info("WARNING (simulation): %.2f", result.ml_probability)
+                else:
+                    # Probability is above the warning boundary but no
+                    # independent indicator was measured. Withholding the
+                    # verdict is honest: neither a threat nor a clean host is
+                    # supported by evidence.
+                    result.state = ScanState.INCONCLUSIVE
+                    result.threat_level = "INCONCLUSIVE"
+                    result.is_inconclusive = True
+                    result.inconclusive_reason = (
+                        f"Model returned a borderline threat probability ({result.ml_probability:.2f}) "
+                        "but no corroborating behavioral indicator was measured (entropy, shadow-copy "
+                        "tampering, injection, Defender tampering, or staged executable). "
+                        "The frozen model's synthetic training distribution does not match live host "
+                        "telemetry, so the verdict is withheld rather than reported as a threat or as clean."
+                    )
+                    log.warning(
+                        "Borderline model probability %.2f withheld as INCONCLUSIVE (no corroborating evidence)",
+                        result.ml_probability,
+                    )
             elif result.ml_executed and result.threat_level in ["SAFE", "LOW"]:
                 # **SECURITY-CRITICAL: Only allow SAFE if ML explicitly returned SAFE**
                 if scan_type in (ScanType.QUICK, ScanType.FULL) and not getattr(result, "is_simulation", False) and getattr(result, "missing_features", None) and len(result.missing_features) > 0 and sys.platform != "win32":
@@ -702,6 +778,8 @@ class ScanEngine:
                 result.available_feature_count = len(avail_map) - len(missing)
                 result.telemetry_coverage_ratio = round(result.available_feature_count / max(len(avail_map), 1), 3)
             result.process_errors = stats["errors"]
+            result.detection_evidence = dict(stats.get("detection_evidence") or {})
+            result.signature_verifier_state = str(stats.get("signature_verifier_state") or "")
             result.current_path = ""
             
             log.info("Process scan complete: %d processes", result.processes_analyzed)
@@ -789,6 +867,25 @@ class ScanEngine:
             result.current_path = ""
             return False
     
+    @staticmethod
+    def _warning_corroboration(result: ScanResult) -> List[str]:
+        """Return independent behavioral indicators supporting a WARNING.
+
+        A borderline model probability is only actionable when at least one
+        independent malicious signal was measured. CRITICAL decisions are never
+        gated by this check; this only prevents an unsupported probability from
+        being displayed as a threat.
+        """
+        feats = _feature_vector_as_dict(getattr(result, "_features", None))
+        hits = [
+            f"{name}={feats[name]:.0f}"
+            for name, minimum in WARNING_CORROBORATING_THRESHOLDS.items()
+            if feats.get(name, 0.0) >= minimum
+        ]
+        if feats.get("max_entropy", 0.0) >= ENTROPY_HIGH_THRESHOLD:
+            hits.append(f"max_entropy={feats['max_entropy']:.2f}")
+        return hits
+
     def _update_progress(self, result: ScanResult) -> None:
         """Update progress callback if set."""
         if self._progress_callback:

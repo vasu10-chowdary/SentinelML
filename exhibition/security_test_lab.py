@@ -1064,8 +1064,10 @@ class SecurityTestLab:
 
         scan_res = self.engine.scan(ScanType.CUSTOM, custom_paths=[self.simulator.sandbox_root])
         
-        # In a benign bulk operation, suspicious files should be 0 and threat should remain SAFE
-        passed = (len(scan_res.suspicious_files) == 0) and (scan_res.state == ScanState.SAFE)
+        # A false positive requires a flagged file or an elevated verdict. INCONCLUSIVE
+        # withholds a clean verdict, so it is not a false positive; WARNING, CRITICAL and
+        # THREAT_DETECTED still fail this scenario.
+        passed = (len(scan_res.suspicious_files) == 0) and (scan_res.state in (ScanState.SAFE, ScanState.INCONCLUSIVE))
 
         evidence = [
             "Created 25 standard text documents in sandbox",

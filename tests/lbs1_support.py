@@ -31,7 +31,10 @@ FROZEN_WINDOWS_HASHES = {
     "models/scaler.pkl": "d993e26a313f743bbfc351912f2ac4a3be2642f4722c8c5451baf9eda26281cb",
     "models/metrics.json": "8a24b01aa0d5b38ea099f391afb486fa9310fe0ff39ae645c132172170227c88",
     "ml/predictor.py": "4b4f9c90eff4a4144115b4cb5848a4d9f957032fb81f4af435e18fbfd6beb491",
-    "scanner/live_scanner.py": "fe34386fa3612c9cd203e2bc1cbdd4607644a216ce8b2255d122db2997e5ede1",
+    # Re-pinned 2026-11-06 for the approved Windows catalog-signature implementation in
+    # scanner/live_scanner.py (release/v3.1.0, audit finding A-01). Model, scaler, metrics
+    # and predictor pins above are unchanged and remain byte-identical.
+    "scanner/live_scanner.py": "162a7497214e532eaf2f022d3f8cda1c6bfe4bab733a64e18dae7d91de713d1f",
 }
 
 FROZEN_WINDOWS_FEATURES = [

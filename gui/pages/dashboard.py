@@ -1171,10 +1171,15 @@ class DashboardPage(ctk.CTkFrame):
             self._scan_progress.set(1.0)
         except Exception:
             pass
+        inconclusive_missing = bool(getattr(scan_result, "missing_features", None))
         if hasattr(self, "_stage_badge"):
             if is_inconclusive:
                 self._stage_badge.configure(
-                    text="STAGE: COMPLETE \u2014 TELEMETRY LIMITED",
+                    text=(
+                        "STAGE: COMPLETE \u2014 TELEMETRY LIMITED"
+                        if inconclusive_missing
+                        else "STAGE: COMPLETE \u2014 VERDICT WITHHELD"
+                    ),
                     text_color=C["yellow"],
                 )
             else:
@@ -1182,7 +1187,11 @@ class DashboardPage(ctk.CTkFrame):
         if hasattr(self, "_active_path_label"):
             if is_inconclusive:
                 self._active_path_label.configure(
-                    text=_inconclusive_telemetry_notice(),
+                    text=(
+                        _inconclusive_telemetry_notice()
+                        if inconclusive_missing
+                        else "Analysis completed \u2013 borderline model output could not be corroborated."
+                    ),
                     text_color=C["yellow"],
                 )
             else:
@@ -1785,6 +1794,52 @@ class DashboardPage(ctk.CTkFrame):
         except Exception as e:
             log.error("Failed to render scan history table: %s", e)
 
+    _SIGNATURE_VERIFIER_TEXT = {
+        "available": "available - Authenticode results were measured",
+        "chain_fallback": (
+            "crypt32 fallback - signature digest, catalog membership and "
+            "certificate chain were measured directly (WinVerifyTrust has no "
+            "provider on this host); revocation status is not checked"
+        ),
+        "unavailable": (
+            "UNAVAILABLE on this host - signed/unsigned could not be "
+            "measured; suspicious statuses below mean 'unverifiable'"
+        ),
+        "unsupported": "unsupported platform - Authenticode is not applicable",
+    }
+
+    def _signature_verifier_text(self, state: Any) -> str:
+        return self._SIGNATURE_VERIFIER_TEXT.get(str(state or ""), "Not recorded")
+
+    def _audit_evidence_lines(self, record: Dict[str, Any]) -> list:
+        """Render the per-process rows behind a warning-gate feature.
+
+        Read-only formatting: an absent or malformed evidence block simply
+        produces no lines, it never invents a finding.
+        """
+        evidence = record.get("detection_evidence")
+        if not isinstance(evidence, dict):
+            return []
+
+        lines = []
+        for feature in sorted(evidence):
+            rows = evidence.get(feature)
+            if not isinstance(rows, list):
+                continue
+            for row in rows:
+                if not isinstance(row, dict):
+                    continue
+                process = row.get("process") or "unknown process"
+                pid = row.get("pid")
+                pid_text = f"PID {pid}" if pid is not None else "PID unavailable"
+                exe = row.get("exe") or "image path unreadable"
+                signer = row.get("signer") or "signer unknown"
+                status = row.get("signature_status") or "signature not evaluated"
+                lines.append(
+                    f"{feature} - {process} ({pid_text}): {exe} | {status} | {signer}"
+                )
+        return lines
+
     def _open_audit_detail(self, record: Dict[str, Any]) -> None:
         """Detail view for one persisted audit record."""
         if not isinstance(record, dict):
@@ -1847,6 +1902,7 @@ class DashboardPage(ctk.CTkFrame):
                     return "N/A"
 
             missing = record.get("missing_features") or []
+            evidence_lines = self._audit_evidence_lines(record)
             fields = [
                 ("Scan ID", record.get("scan_id") or "N/A"),
                 ("Scan type", record.get("scan_type") or "N/A"),
@@ -1858,6 +1914,8 @@ class DashboardPage(ctk.CTkFrame):
                 ("Files examined", _count(record.get("files_examined"))),
                 ("Processes examined", _count(record.get("processes_examined"))),
                 ("Findings", _count(record.get("findings"))),
+                ("Detection evidence", "\n".join(evidence_lines) if evidence_lines else "No per-process evidence recorded."),
+                ("Signature verifier", self._signature_verifier_text(record.get("signature_verifier_state"))),
                 ("Telemetry coverage", _pct(record.get("coverage_ratio"))),
                 ("Provenance", record.get("provenance") or "N/A"),
                 ("Model source", record.get("model_source") or "N/A"),
@@ -2230,12 +2288,8 @@ class DashboardPage(ctk.CTkFrame):
                 if missing
                 else ""
             )
-            return {
-                "tag": "INCONCLUSIVE",
-                "title": "INCONCLUSIVE \u2014 LIMITED COVERAGE",
-                "badge": "  [LIMITED COVERAGE]  ",
-                "risk_label": "INCONCLUSIVE",
-                "desc": (
+            if missing_count:
+                desc = (
                     f"{_inconclusive_telemetry_notice()}\n"
                     f"ML probability: {pct}% ({prob:.2f}, actual model output). "
                     f"ML prediction: {prediction} (model output only).\n"
@@ -2243,7 +2297,23 @@ class DashboardPage(ctk.CTkFrame):
                     f"{missing_count} of {total} sensors unavailable.\n"
                     f"Available telemetry: {available_count} of {total} sensors"
                     f"{coverage}.{unavailable}"
-                ),
+                )
+            else:
+                reason = str(getattr(scan_result, "inconclusive_reason", "") or "").strip()
+                desc = (
+                    "Analysis completed \u2013 verdict withheld.\n"
+                    f"ML probability: {pct}% ({prob:.2f}, actual model output). "
+                    f"ML prediction: {prediction} (model output only).\n"
+                    "Final security assessment: INCONCLUSIVE \u2014 "
+                    "no corroborating behavioral evidence.\n"
+                    + (f"Reason: {reason}" if reason else "")
+                )
+            return {
+                "tag": "INCONCLUSIVE",
+                "title": "INCONCLUSIVE \u2014 LIMITED COVERAGE",
+                "badge": "  [LIMITED COVERAGE]  ",
+                "risk_label": "INCONCLUSIVE",
+                "desc": desc,
                 "color": C["yellow"],
                 "desc_color": C["white"],
                 "badge_color": C["yellow"],

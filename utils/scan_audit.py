@@ -73,6 +73,8 @@ _RECORD_KEYS = (
     "app_version",
     "coverage_ratio",
     "missing_features",
+    "detection_evidence",
+    "signature_verifier_state",
     "source",
 )
 
@@ -188,6 +190,48 @@ def classify_outcome(result, outcome: str) -> Tuple[str, str]:
     return "INCONCLUSIVE", f"Unrecognised scan state '{state or 'unknown'}'; classification withheld."
 
 
+_MAX_EVIDENCE_ROWS_PER_FEATURE = 8
+_EVIDENCE_TEXT_LIMIT = 320
+
+
+def _evidence_text(value: Any, limit: int = _EVIDENCE_TEXT_LIMIT) -> str:
+    return str(value if value is not None else "")[:limit]
+
+
+def _detection_evidence(scan_result: Any) -> Dict[str, List[Dict[str, Any]]]:
+    """Normalise the per-process rows behind the warning-gate features.
+
+    Additive: audits written before this key existed simply omit it, and the
+    evidence is capped so the store stays small on a heavily-loaded host.
+    """
+    raw = getattr(scan_result, "detection_evidence", None) if scan_result else None
+    if not isinstance(raw, dict):
+        return {}
+
+    out: Dict[str, List[Dict[str, Any]]] = {}
+    for feature, rows in raw.items():
+        name = _evidence_text(feature, 64)
+        if not name or not isinstance(rows, list):
+            continue
+        kept: List[Dict[str, Any]] = []
+        for row in rows[:_MAX_EVIDENCE_ROWS_PER_FEATURE]:
+            if not isinstance(row, dict):
+                continue
+            status = row.get("signature_status")
+            kept.append({
+                "feature": name,
+                "pid": _as_int(row.get("pid")),
+                "process": _evidence_text(row.get("name"), 128),
+                "exe": _evidence_text(row.get("exe")),
+                "signature_status": None if status in (None, "") else _evidence_text(status, 32),
+                "signer": _evidence_text(row.get("signer"), 160),
+                "reason": _evidence_text(row.get("reason"), 160),
+            })
+        if kept:
+            out[name] = kept
+    return out
+
+
 def build_audit_record(
     scan_result=None,
     *,
@@ -275,6 +319,10 @@ def build_audit_record(
         "app_version": app_version,
         "coverage_ratio": coverage,
         "missing_features": missing,
+        "detection_evidence": _detection_evidence(scan_result),
+        "signature_verifier_state": _evidence_text(
+            getattr(scan_result, "signature_verifier_state", "") if scan_result else "", 32
+        ),
         "source": "SCAN_AUDIT",
     }
     return record

@@ -8,14 +8,19 @@ Covers:
   4. SAFE is never produced when telemetry sufficiency rules are unmet.
   5. WARNING/CRITICAL decision thresholds remain 0.50 / 0.90.
   6. Cancelled scans remain CANCELLED in the UI.
-  7. Complete (Windows-style) scans keep their existing classification.
+  7. Complete (Windows-style) scans are never INCONCLUSIVE for missing sensors.
   8. Audit classification matches the final scan state.
+  9. A probability alone never raises a threat: below 0.50 is SAFE,
+     0.50-0.90 requires corroborating evidence (else INCONCLUSIVE), and
+     0.90 or above remains CRITICAL.
 """
 
 import sys
 import unittest
 from pathlib import Path
 from unittest import mock
+
+import numpy as np
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
@@ -101,9 +106,16 @@ class TestRealScanClassification(unittest.TestCase):
         self.assertLessEqual(result.ml_probability, 1.0)
 
         if sys.platform == "win32":
+            # Windows has the full sensor schema, so no INCONCLUSIVE result may
+            # come from missing telemetry. A withheld borderline verdict (no
+            # corroborating evidence) is the only allowed INCONCLUSIVE path.
             self.assertEqual(result.missing_features, [])
-            self.assertNotEqual(result.state, ScanState.INCONCLUSIVE)
-            self.assertFalse(result.is_inconclusive)
+            if result.state == ScanState.INCONCLUSIVE:
+                self.assertTrue(result.is_inconclusive)
+                self.assertIn(result.ml_prediction, ("SAFE", "WARNING", "CRITICAL"))
+                self.assertFalse(result.was_successful())
+            else:
+                self.assertFalse(result.is_inconclusive)
             return
 
         self.assertTrue(result.missing_features, "Linux must expose unavailable sensors")
@@ -121,12 +133,116 @@ class TestRealScanClassification(unittest.TestCase):
     def test_safe_requires_sufficient_telemetry(self):
         result = self.result
         if sys.platform == "win32":
-            # Windows has the full schema; INCONCLUSIVE must not be introduced.
-            self.assertNotEqual(result.state, ScanState.INCONCLUSIVE)
+            # Windows has the full sensor schema, so INCONCLUSIVE cannot come
+            # from missing telemetry. A withheld borderline verdict remains a
+            # valid outcome and must not be forced to SAFE; SAFE is only valid
+            # below the 0.50 warning boundary.
+            self.assertEqual(result.missing_features, [])
+            if result.state == ScanState.INCONCLUSIVE:
+                self.assertTrue(result.is_inconclusive)
+                self.assertIn(
+                    "no corroborating behavioral indicator",
+                    result.inconclusive_reason,
+                )
+                self.assertFalse(result.was_successful())
+            else:
+                self.assertFalse(result.is_inconclusive)
+                if result.state == ScanState.SAFE:
+                    self.assertLess(result.ml_probability, 0.50)
+                    self.assertEqual(result.ml_prediction, "SAFE")
             return
 
         self.assertNotEqual(result.state, ScanState.SAFE)
         self.assertFalse(result.get_unified_classification()["is_clean"])
+
+
+class TestEvidenceBasedVerdictContract(unittest.TestCase):
+    """Deterministic engine decisions: a probability alone never raises a threat.
+
+    The engine is stubbed at the telemetry and ML boundaries so the verdict
+    logic is exercised without touching the frozen model or host state.
+    """
+
+    # Every corroborating indicator is zero and max_entropy (6.0954) is below
+    # ENTROPY_HIGH_THRESHOLD (7.0): a clean host with no supporting evidence.
+    CLEAN_VECTOR = [
+        334, 0, 4.5844, 6.0954, 0, 0, 155, 0, 203, 60,
+        89223, 53, 23, 0, 0, 16, 4, 2, 0,
+    ]
+
+    @staticmethod
+    def _run(vector, probability, verdict):
+        engine = ScanEngine()
+        features = np.array([vector], dtype=float)
+
+        def fake_processes(result, target_directories=None):
+            result._features = features
+            result.processes_analyzed = int(vector[0])
+            return True
+
+        def fake_ml(result):
+            result.ml_executed = True
+            result.ml_probability = probability
+            result.ml_prediction = verdict
+            result.threat_level = verdict
+            return True
+
+        with mock.patch.object(engine, "_scan_processes", side_effect=fake_processes), \
+                mock.patch.object(engine, "_run_ml_analysis", side_effect=fake_ml):
+            return engine.scan(ScanType.PROCESS)
+
+    def test_safe_below_warning_boundary(self):
+        result = self._run(self.CLEAN_VECTOR, 0.49, "SAFE")
+
+        self.assertEqual(result.state, ScanState.SAFE)
+        self.assertEqual(result.threat_level, "SAFE")
+        self.assertFalse(result.is_inconclusive)
+        self.assertAlmostEqual(result.ml_probability, 0.49, places=4)
+        self.assertEqual(result.get_unified_classification()["level"], "SAFE")
+        self.assertTrue(result.get_unified_classification()["is_clean"])
+
+    def test_borderline_probability_without_corroboration_is_inconclusive(self):
+        result = self._run(self.CLEAN_VECTOR, 0.52, "WARNING")
+
+        self.assertEqual(result.state, ScanState.INCONCLUSIVE)
+        self.assertEqual(result.threat_level, "INCONCLUSIVE")
+        self.assertTrue(result.is_inconclusive)
+        self.assertFalse(result.was_successful())
+        # The raw model verdict is preserved for audit, never rewritten.
+        self.assertEqual(result.ml_prediction, "WARNING")
+        self.assertAlmostEqual(result.ml_probability, 0.52, places=4)
+        self.assertEqual(ScanEngine._warning_corroboration(result), [])
+        self.assertIn(
+            "no corroborating behavioral indicator",
+            result.inconclusive_reason,
+        )
+        self.assertEqual(
+            result.get_unified_classification()["level"], "INCONCLUSIVE"
+        )
+        self.assertFalse(result.get_unified_classification()["is_clean"])
+        self.assertEqual(classify_outcome(result, "completed")[0], "INCONCLUSIVE")
+
+    def test_borderline_probability_with_corroboration_still_warns(self):
+        vector = list(self.CLEAN_VECTOR)
+        vector[7] = 1.0  # cmd_vssadmin_count: genuine shadow-copy tampering
+        result = self._run(vector, 0.52, "WARNING")
+
+        self.assertEqual(result.state, ScanState.THREAT_DETECTED)
+        self.assertEqual(result.threat_level, "WARNING")
+        self.assertFalse(result.is_inconclusive)
+        self.assertEqual(
+            ScanEngine._warning_corroboration(result), ["cmd_vssadmin_count=1"]
+        )
+        self.assertEqual(result.get_unified_classification()["level"], "WARNING")
+
+    def test_critical_probability_is_not_gated_by_corroboration(self):
+        result = self._run(self.CLEAN_VECTOR, 0.95, "CRITICAL")
+
+        self.assertEqual(result.state, ScanState.THREAT_DETECTED)
+        self.assertEqual(result.threat_level, "CRITICAL")
+        self.assertFalse(result.is_inconclusive)
+        self.assertEqual(ScanEngine._warning_corroboration(result), [])
+        self.assertEqual(result.get_unified_classification()["level"], "CRITICAL")
 
 
 class TestTerminalRouting(unittest.TestCase):

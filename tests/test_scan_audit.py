@@ -418,5 +418,169 @@ class TestModelArtifactsUnchanged(unittest.TestCase):
         self.assertTrue(hasattr(MLPredictor, "predict"))
 
 
+class TestLegacyRecordBackwardCompatibility(unittest.TestCase):
+    """Records written before the evidence fields existed must still load,
+    render and accept new scans.
+
+    ``_RECORD_KEYS`` grew ``detection_evidence`` and
+    ``signature_verifier_state`` (and earlier ``coverage_ratio`` /
+    ``missing_features``) while ``schema_version`` stayed at 1, so an existing
+    ``scan_audit_history.json`` contains dicts with those keys absent. Storage is
+    read with ``.get`` everywhere, but that is only true if nothing downstream
+    assumes the key exists - which is what these tests pin down. The fixtures are
+    written as raw JSON, the way the older release wrote it, not built by the
+    current code.
+    """
+
+    LEGACY_BASE = {
+        "audit_id": "AUD-legacy-0001",
+        "scan_id": "SCN-LEGACY-1",
+        "started_at": "2026-01-01 09:00:00",
+        "completed_at": "2026-01-01 09:00:03",
+        "recorded_at_epoch": 1767261603.0,
+        "duration_s": 3.0,
+        "scan_type": "QUICK",
+        "classification": "SAFE",
+        "severity": "INFO",
+        "probability": 0.11,
+        "files_examined": 120,
+        "processes_examined": 250,
+        "findings": [],
+        "error": None,
+        "provenance": "LIVE_HOST_SCAN",
+        "model_source": "RF",
+        "app_version": "2.0.0",
+        "source": "SCAN_AUDIT",
+    }
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="sentinel_audit_legacy_"))
+        self.path = self.tmp / "scan_audit_history.json"
+
+    def tearDown(self):
+        import shutil
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def write_legacy_file(self, *, with_coverage):
+        first = dict(self.LEGACY_BASE)
+        second = dict(self.LEGACY_BASE, audit_id="AUD-legacy-0002",
+                      scan_id="SCN-LEGACY-2", classification="CRITICAL",
+                      severity="CRITICAL", probability=0.97,
+                      recorded_at_epoch=1767261703.0)
+        if with_coverage:
+            for record in (first, second):
+                record["coverage_ratio"] = 1.0
+                record["missing_features"] = []
+        self.path.write_text(
+            json.dumps({"schema_version": AUDIT_SCHEMA_VERSION,
+                        "records": [first, second]}, indent=2),
+            encoding="utf-8")
+        return first, second
+
+    def test_legacy_file_without_new_fields_loads(self):
+        self.write_legacy_file(with_coverage=False)
+        store = ScanAuditStore(self.path)
+        records = store.records()
+        self.assertEqual(len(records), 2, "legacy records were dropped")
+        for record in records:
+            self.assertNotIn("detection_evidence", record)
+            self.assertNotIn("signature_verifier_state", record)
+
+    def test_append_after_legacy_load_keeps_both_records(self):
+        self.write_legacy_file(with_coverage=False)
+        store = ScanAuditStore(self.path)
+        stored, created = store.append(
+            record_for(make_result(scan_id="SCN-AFTER-LEGACY"),
+                       completed_at=time.time() + 10))
+        self.assertTrue(created)
+        records = ScanAuditStore(self.path).records()
+        self.assertEqual(len(records), 3)
+        ids = {r.get("scan_id") for r in records}
+        self.assertEqual(ids, {"SCN-LEGACY-1", "SCN-LEGACY-2", "SCN-AFTER-LEGACY"})
+
+    def test_legacy_record_reappended_gains_missing_keys_as_none(self):
+        # Documents the merge semantics: an absent key becomes None, so callers
+        # must keep using .get() with a default rather than indexing.
+        self.write_legacy_file(with_coverage=True)
+        store = ScanAuditStore(self.path)
+        legacy = dict(store.records()[-1])
+        stored, created = store.append(legacy)
+        self.assertFalse(created, "re-appending a legacy scan created a duplicate")
+        self.assertIsNone(stored.get("detection_evidence"))
+        self.assertIsNone(stored.get("signature_verifier_state"))
+        self.assertTrue(self.path.read_text(encoding="utf-8"))
+        reloaded = ScanAuditStore(self.path).records()
+        self.assertEqual(len(reloaded), 2)
+
+    def test_build_record_accepts_scan_result_without_evidence_fields(self):
+        # An older ScanResult carries neither field; the record must still build
+        # and stay serialisable instead of raising at audit time.
+        result = ScanResult(
+            scan_type=ScanType.QUICK, state=ScanState.SAFE, scan_id="SCN-OLD-OBJ",
+            ml_executed=True, ml_probability=0.2, threat_level="SAFE",
+            elapsed_seconds=1.0, files_inspected=10, processes_analyzed=20,
+            suspicious_files=[],
+        )
+        self.assertFalse(hasattr(result, "detection_evidence")
+                         and getattr(result, "detection_evidence"))
+        record = build_audit_record(result, outcome="completed",
+                                    started_at=time.time() - 1.0,
+                                    completed_at=time.time())
+        self.assertEqual(record["classification"], "SAFE")
+        json.dumps(record)
+
+    def test_gui_helpers_render_legacy_records_without_inventing_evidence(self):
+        import customtkinter as ctk
+        from gui.pages.dashboard import DashboardPage
+
+        try:
+            root = ctk.CTk()
+        except Exception as exc:  # environment-level Tk init failure
+            self.skipTest(f"Tk unavailable: {exc}")
+        self.write_legacy_file(with_coverage=False)
+        page = DashboardPage(root, config={"audit": {"path": str(self.path)}})
+        try:
+            records = page._audit_store.records()
+            self.assertEqual(len(records), 2)
+            for record in records:
+                self.assertEqual(page._audit_evidence_lines(record), [],
+                                 "legacy record produced evidence lines")
+            self.assertEqual(page._signature_verifier_text(None), "Not recorded")
+            self.assertEqual(page._signature_verifier_text(""), "Not recorded")
+            self.assertEqual(page._signature_verifier_text("brand_new_state"),
+                             "Not recorded")
+            self.assertIn("crypt32 fallback",
+                          page._signature_verifier_text("chain_fallback"))
+            root.update()
+        finally:
+            page.stop_soc(wait=False)
+            root.destroy()
+
+    def test_dashboard_append_on_legacy_file_preserves_history(self):
+        import customtkinter as ctk
+        from gui.pages.dashboard import DashboardPage
+
+        try:
+            root = ctk.CTk()
+        except Exception as exc:  # environment-level Tk init failure
+            self.skipTest(f"Tk unavailable: {exc}")
+        self.write_legacy_file(with_coverage=True)
+        page = DashboardPage(root, config={"audit": {"path": str(self.path)}})
+        try:
+            page._scan_started = True
+            page._scan_started_at = time.time() - 1.0
+            page._on_scan_complete("SAFE", 0.1,
+                                   make_result(scan_id="SCN-NEW-AFTER-LEGACY"))
+            self.assertEqual(page._audit_store.count(), 3)
+            root.update()
+        finally:
+            page.stop_soc(wait=False)
+            root.destroy()
+        reopened = ScanAuditStore(self.path).records()
+        self.assertEqual(len(reopened), 3)
+        self.assertEqual({r.get("scan_id") for r in reopened},
+                         {"SCN-LEGACY-1", "SCN-LEGACY-2", "SCN-NEW-AFTER-LEGACY"})
+
+
 if __name__ == "__main__":
     unittest.main()
