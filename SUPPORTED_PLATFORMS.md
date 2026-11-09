@@ -1,6 +1,6 @@
 # SentinelML — Supported Platforms (v3.1.0)
 
-**Last verified**: 2026-10-30
+**Last verified**: Windows 2026-11-07 / 2026-11-08 (commit `8642e6a`); Kali 2026-10-30 only
 **Evidence**: [docs/releases/v3.1.0/](docs/releases/v3.1.0/README.md)
 
 SentinelML distinguishes between platforms that were actually exercised for this release and
@@ -12,15 +12,17 @@ platforms that are only architecturally adapted.
 
 | Platform | Tier | v3.1.0 evidence | Telemetry | Status |
 |---|---|---|---|---|
-| **Windows 11 (64-bit)** | Tier 1 — fully verified | Release suite on the build host (357 passed, 2 skipped, 0 failed) | 19/19 | **Verified** |
+| **Windows 11 (64-bit)** | Tier 1 — fully verified | Release suite on the build host, commit `8642e6a` (366 passed, 3 skipped, 0 failed; 369 tests). Full suite: 900 passed, 15 skipped, 0 failed (pytest); 618 ran, OK (unittest) | 19/19 | **Verified** |
 | **Windows 10 (64-bit)** | Tier 1 — same code path | Not re-run for v3.1.0; earlier VM runs only | 19/19 | **Supported, not re-verified** |
-| **Kali Linux 2026.1 (x86_64)** | Tier 2 — verified with limitations | Full demo audit on a headless Xvfb VM: launch, dashboard, Guard, SOC, filesystem, process-only and GUI scans; 355 passed, 4 skipped, 0 failed | 14–15/19 at runtime | **Verified from source** |
+| **Kali Linux 2026.1 (x86_64)** | Tier 2 — verified with limitations | Full demo audit on a headless Xvfb VM **on 2026-10-30 only**: launch, dashboard, Guard, SOC, filesystem, process-only and GUI scans; 355 passed, 4 skipped, 0 failed (historical — **not re-verified** for commit `8642e6a`) | 14–15/19 at runtime | **Verified from source (2026-10-30)** |
 | **Ubuntu 22.04 / 24.04 LTS** | Tier 2 — instructions only | Not re-validated for v3.1.0 (prior WSL2 exercises only) | ~15/19 | **Instructions supplied** |
 | **Debian / Mint** | Tier 2 — instructions only | Same code path as Kali; not separately exercised | ~15/19 | **Instructions supplied** |
 | **macOS 12+ (Darwin)** | Tier 3 — unverified | Static adapter review only; no physical Mac testing | ~15/19 | **Code-ready, unverified** |
 
 No Linux binary is attached to v3.1.0. Linux support is verified by running from source and
-by the 359-test suite; an AppImage can be built with `packaging/linux/build_appimage.sh`.
+by the 17-file release suite (359 tests on 2026-10-30; 369 as of commit `8642e6a`, which was
+re-verified on Windows only); an AppImage can be built with
+`packaging/linux/build_appimage.sh`.
 
 ---
 

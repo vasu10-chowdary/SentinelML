@@ -47,3 +47,35 @@ WINDOWS FROZEN ARTIFACTS
     models/saved_model.pkl, models/scaler.pkl, models/metrics.json, ml/predictor.py,
     scanner/live_scanner.py, scanner/linux_processes.py, scanner/linux_telemetry.py,
     tests/test_lbs1_processes.py, LINUX_LBS1_IMPLEMENTATION_PLAN.md
+
+UPDATE 2026-11-07 / 2026-11-08 — WINDOWS RE-VERIFICATION (commit 8642e6a)
+  The historical record above is preserved unchanged; it describes the 2026-10-30 tree.
+  Branch........ release/v3.1.0, commit 8642e6a (2026-11-07 16:58 IST)
+  Host Python... 3.14.3 (C:\Program Files\Python314\python.exe)
+  Host Tk....... patchlevel 8.6.15; pytest 9.0.2
+
+  Frozen-artifact set: UNCHANGED — the same nine paths listed above.
+  scanner/live_scanner.py re-pinned fe34386f... -> 162a7497... for the authorized
+  catalog-signed Authenticode implementation (audit finding A-01). The identical re-pin
+  is recorded in FROZEN_WINDOWS_HASHES in tests/lbs1_support.py. The other eight hashes
+  are unchanged. `sha256sum -c docs/releases/v3.1.0/frozen_artifacts.sha256` = 9/9 OK.
+  No model, scaler, metrics, predictor, feature-order or threshold change was made.
+
+  Release suite (17 files, 369 tests; was 359 on 2026-10-30):
+    366 passed, 3 skipped, 0 failed in 161.35 s
+    -> logs/windows_release_suite_20261107.log
+    Skips: 2x inotify requires Linux; 1x Tk unavailable (test_scan_audit.py:270).
+  Full suite (pytest, 915 collected):
+    900 passed, 15 skipped, 0 failed, 25 subtests passed in 519.24 s
+    -> logs/windows_full_suite_20261107.log
+  Full suite (unittest discover, 618 tests; pytest-style LBS-1 modules not collected):
+    Ran 618 tests, OK (skipped=1) in 406.592 s
+    -> logs/windows_unittest_20261107.log
+  False-positive evidence gate (119 tests; NOT part of the 17-file release suite),
+  run 2026-11-08:
+    119 passed, 25 subtests passed in 9.04 s
+    -> logs/windows_fp_evidence_gate_20261108.log
+
+  Kali was NOT re-run for commit 8642e6a. The 355 passed / 4 skipped Kali figure remains
+  a 2026-10-30 historical result; no current Kali number is claimed. The release suite
+  has grown by 10 tests since that run, so the historical total no longer describes it.

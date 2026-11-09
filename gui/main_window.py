@@ -296,6 +296,9 @@ class MainWindow(ctk.CTk):
         for page in list(getattr(self, "_pages", {}).values()):
             try:
                 page.destroy()
+            except (tk.TclError, AttributeError, RuntimeError):
+                # The Tcl command may already be deleted by interpreter teardown.
+                pass
             except Exception:
                 log.exception("Failed to destroy page during shutdown")
         if hasattr(self, "_pages"):

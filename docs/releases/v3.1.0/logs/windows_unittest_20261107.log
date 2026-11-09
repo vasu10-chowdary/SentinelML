@@ -1,0 +1,718 @@
+.................................invalid command name "1652406992704update"
+    while executing
+"1652406992704update"
+    ("after" script)
+invalid command name "1652422858112check_dpi_scaling"
+    while executing
+"1652422858112check_dpi_scaling"
+    ("after" script)
+invalid command name "1652389357632_windows_set_titlebar_icon"
+    while executing
+"1652389357632_windows_set_titlebar_icon"
+    ("after" script)
+.....................invalid command name "1653071323136_windows_set_titlebar_icon"
+    while executing
+"1653071323136_windows_set_titlebar_icon"
+    ("after" script)
+....................................bgerror failed to handle background error.
+    Original error: expected integer but got "??"
+    Error in bgerror: can't invoke "tk" command: application has been destroyed
+bgerror failed to handle background error.
+    Original error: invalid command name "1653071716480_windows_set_titlebar_icon"
+    Error in bgerror: can't invoke "tk" command: application has been destroyed
+...............................invalid command name "1653071290368_windows_set_titlebar_icon"
+    while executing
+"1653071290368_windows_set_titlebar_icon"
+    ("after" script)
+...............................bgerror failed to handle background error.
+    Original error: expected integer but got "??"
+    Error in bgerror: can't invoke "tk" command: application has been destroyed
+bgerror failed to handle background error.
+    Original error: invalid command name "1653074071872_windows_set_titlebar_icon"
+    Error in bgerror: can't invoke "tk" command: application has been destroyed
+bgerror failed to handle background error.
+    Original error: invalid command name ".!challengemodepage.!ctkframe4.!ctkframe2.!ctktextbox.!text"
+    Error in bgerror: can't invoke "tk" command: application has been destroyed
+bgerror failed to handle background error.
+    Original error: invalid command name "1652425921984_check_if_scrollbars_needed"
+    Error in bgerror: can't invoke "tk" command: application has been destroyed
+bgerror failed to handle background error.
+    Original error: invalid command name "1652426152320_check_if_scrollbars_needed"
+    Error in bgerror: can't invoke "tk" command: application has been destroyed
+bgerror failed to handle background error.
+    Original error: invalid command name "1652428839040_check_if_scrollbars_needed"
+    Error in bgerror: can't invoke "tk" command: application has been destroyed
+bgerror failed to handle background error.
+    Original error: invalid command name "1652429117120_check_if_scrollbars_needed"
+    Error in bgerror: can't invoke "tk" command: application has been destroyed
+bgerror failed to handle background error.
+    Original error: invalid command name "1652429661568_check_if_scrollbars_needed"
+    Error in bgerror: can't invoke "tk" command: application has been destroyed
+....................................................invalid command name "1652429686592_windows_set_titlebar_icon"
+    while executing
+"1652429686592_windows_set_titlebar_icon"
+    ("after" script)
+...........Borderline model probability 0.52 withheld as INCONCLUSIVE (no corroborating evidence)
+...Borderline model probability 0.52 withheld as INCONCLUSIVE (no corroborating evidence)
+.Borderline model probability 0.52 withheld as INCONCLUSIVE (no corroborating evidence)
+..Borderline model probability 0.52 withheld as INCONCLUSIVE (no corroborating evidence)
+.Process scanning failed
+No valid scan paths determined
+...............[WARN]\ufe0f CRITICAL: ML returned invalid probability: 1.4500
+[WARN]\ufe0f CRITICAL: ML returned invalid probability: -0.1500
+[WARN]\ufe0f CRITICAL: ML returned invalid threat_level: UNKNOWN_LABEL
+[WARN]\ufe0f CRITICAL: ML prediction failed (returned None)
+..Process scanning failed
+[WARN]\ufe0f CRITICAL: No features available for ML analysis
+........Invalid feature shape
+Invalid feature shape
+Invalid feature shape
+Invalid feature shape
+.....................Borderline model probability 0.50 withheld as INCONCLUSIVE (no corroborating evidence)
+....Feature vector contains NaN or infinite values
+........................C:\Users\<user>\Desktop\SentinalMl\tests\test_false_positive_evidence_gate.py:1463: ResourceWarning: unclosed file <_io.BufferedWriter name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpn0drizuu\\half-written.exe'>
+  open(staged, "wb").write(b"MZ")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\Users\<user>\Desktop\SentinalMl\tests\test_false_positive_evidence_gate.py:1443: ResourceWarning: unclosed file <_io.BufferedWriter name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpp50sahi5\\dropper.exe'>
+  open(staged, "wb").write(b"MZ")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\Users\<user>\Desktop\SentinalMl\tests\test_false_positive_evidence_gate.py:1425: ResourceWarning: unclosed file <_io.BufferedWriter name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpx__xuead\\vendor-tool.exe'>
+  open(staged, "wb").write(b"MZ")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...................................THREAT DETECTED: 0.95 probability
+..Borderline model probability 0.52 withheld as INCONCLUSIVE (no corroborating evidence)
+.Borderline model probability 0.52 withheld as INCONCLUSIVE (no corroborating evidence)
+................................THREAT DETECTED: 0.97 probability
+.Borderline model probability 0.52 withheld as INCONCLUSIVE (no corroborating evidence)
+........................invalid command name "1652432201344_windows_set_titlebar_icon"
+    while executing
+"1652432201344_windows_set_titlebar_icon"
+    ("after" script)
+Borderline model probability 0.52 withheld as INCONCLUSIVE (no corroborating evidence)
+.....invalid command name "1653073456448_windows_set_titlebar_icon"
+    while executing
+"1653073456448_windows_set_titlebar_icon"
+    ("after" script)
+.invalid command name "1653080291200_windows_set_titlebar_icon"
+    while executing
+"1653080291200_windows_set_titlebar_icon"
+    ("after" script)
+...................Borderline model probability 0.52 withheld as INCONCLUSIVE (no corroborating evidence)
+.THREAT DETECTED: 0.95 probability
+..invalid command name "1653070717632_windows_set_titlebar_icon"
+    while executing
+"1653070717632_windows_set_titlebar_icon"
+    ("after" script)
+.Borderline model probability 0.50 withheld as INCONCLUSIVE (no corroborating evidence)
+...........s..invalid command name "1653071723968_windows_set_titlebar_icon"
+    while executing
+"1653071723968_windows_set_titlebar_icon"
+    ("after" script)
+...Integrity report export failed: disk full
+..................invalid command name "1653080576128_windows_set_titlebar_icon"
+    while executing
+"1653080576128_windows_set_titlebar_icon"
+    ("after" script)
+.....................invalid command name "1653099305152_windows_set_titlebar_icon"
+    while executing
+"1653099305152_windows_set_titlebar_icon"
+    ("after" script)
+................................C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\sklearn\utils\validation.py:2691: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+.......2026-11-07 16:41:34,228 [ERROR] Feature vector contains NaN or infinite values
+.2026-11-07 16:41:34,247 [INFO] Threat probability: 0.3200
+.2026-11-07 16:41:34,269 [INFO] Threat probability: 0.6700
+.2026-11-07 16:41:34,269 [ERROR] Invalid feature shape
+......2026-11-07 16:41:34,273 [INFO] Starting filesystem scan: 1 paths
+2026-11-07 16:41:34,275 [INFO] Filesystem scan complete. Files: 4, Dirs: 1, Skipped: 3, Access Denied: 0, Time: 0.00s
+........2026-11-07 16:41:34,358 [ERROR] Scan audit store: Unreadable audit file: Expecting property name enclosed in double quotes: line 1 column 3 (char 2)
+2026-11-07 16:41:34,360 [ERROR] Quarantined corrupt audit file to C:\Users\<user>\AppData\Local\Temp\sentinel_audit_6zpegt2o\scan_audit_history.json.corrupt-20261107-164134
+.....2026-11-07 16:41:34,513 [INFO] SOC monitor started (interval=10s)
+2026-11-07 16:41:39,530 [INFO] SOC monitor stopped (clean=True)
+..2026-11-07 16:41:40,140 [INFO] Dashboard page constructed.
+2026-11-07 16:41:40,223 [INFO] Scan audit AUD-d2d2bd97428e4f5084c130de31e93716 created (INCONCLUSIVE)
+2026-11-07 16:41:40,252 [INFO] Scan cancelled; dashboard marked SCAN_INCOMPLETE
+2026-11-07 16:41:40,280 [INFO] Scan audit AUD-762360ef964642398483d81adbd15121 created (FAILED)
+2026-11-07 16:41:40,299 [ERROR] Scan failed: inference failed
+2026-11-07 16:41:40,322 [INFO] Scan audit AUD-89bf289a623d47328ffa0d7b6d442e18 created (FAILED)
+2026-11-07 16:41:40,342 [ERROR] Scan failed: demo scenario aborted
+.2026-11-07 16:41:41,970 [INFO] Dashboard page constructed.
+2026-11-07 16:41:42,118 [INFO] Scan audit AUD-5199c1015582485c82646f602c7ecdc6 created (SAFE)
+2026-11-07 16:41:42,153 [INFO] Scan results displayed to user
+2026-11-07 16:41:42,177 [INFO] Scan audit AUD-5199c1015582485c82646f602c7ecdc6 updated (SAFE)
+2026-11-07 16:41:42,208 [INFO] Scan results displayed to user
+2026-11-07 16:41:43,898 [INFO] Dashboard page constructed.
+.2026-11-07 16:41:45,847 [INFO] Dashboard page constructed.
+2026-11-07 16:41:45,902 [INFO] Audit record skipped: no scan start was registered
+2026-11-07 16:41:45,939 [INFO] Scan results displayed to user
+...2026-11-07 16:41:47,973 [INFO] Dashboard page constructed.
+2026-11-07 16:41:48,000 [INFO] Scan audit AUD-bf4d0141e44b4c0c8f25044cd355db72 created (SAFE)
+2026-11-07 16:41:48,033 [INFO] Scan results displayed to user
+.2026-11-07 16:41:50,148 [INFO] Dashboard page constructed.
+.....2026-11-07 16:41:51,200 [INFO] SCAN_START | ID: SCN-B24CCEFFCA38 | TS: 1794049911.200663 | MODE: custom
+2026-11-07 16:41:51,201 [ERROR] No valid scan paths determined
+.2026-11-07 16:41:51,202 [INFO] SCAN_START | ID: SCN-455CA8733312 | TS: 1794049911.2025425 | MODE: custom
+2026-11-07 16:41:51,203 [ERROR] Custom scan requested but no paths provided
+2026-11-07 16:41:51,203 [ERROR] No valid scan paths determined
+.2026-11-07 16:41:51,209 [INFO] SCAN_START | ID: SCN-2E878AFC6602 | TS: 1794049911.2095923 | MODE: process
+2026-11-07 16:41:51,210 [INFO] Scan scope: 0 paths
+2026-11-07 16:41:51,210 [INFO] LIVE_PROCESS_SCAN_START
+2026-11-07 16:41:51,210 [INFO] Process scanning...
+2026-11-07 16:41:51,211 [INFO] Process scan complete: 42 processes
+2026-11-07 16:41:51,211 [INFO] LIVE_PROCESS_SCAN_END
+2026-11-07 16:41:51,211 [INFO] ML_ANALYSIS_START
+2026-11-07 16:41:51,211 [INFO] ML analysis...
+2026-11-07 16:41:51,212 [ERROR] [WARN]\ufe0f CRITICAL: ML prediction failed (returned None)
+2026-11-07 16:41:51,213 [ERROR] [WARN]\ufe0f CRITICAL: Scan incomplete (filesystem=True, process=True, ml=False)
+2026-11-07 16:41:51,213 [ERROR] [WARN]\ufe0f CRITICAL: NO SECURITY CLASSIFICATION AVAILABLE - returning SCAN_INCOMPLETE
+2026-11-07 16:41:51,213 [INFO] SCAN_COMPLETE | ID: SCN-2E878AFC6602 | DURATION: 0.003s (FS: 0.000s, PROC: 0.001s, ML: 0.001s) | FILES: 0 | DIRS: 0 | PROCS: 42 | PROB: 0.0 | STATE: scan_incomplete
+.2026-11-07 16:41:51,217 [INFO] SCAN_START | ID: SCN-B5DB70EDF0AB | TS: 1794049911.2169168 | MODE: process
+2026-11-07 16:41:51,217 [INFO] Scan scope: 0 paths
+2026-11-07 16:41:51,217 [INFO] LIVE_PROCESS_SCAN_START
+2026-11-07 16:41:51,217 [INFO] Process scanning...
+2026-11-07 16:41:51,217 [ERROR] Process scanning failed
+2026-11-07 16:41:51,218 [ERROR] [WARN]\ufe0f CRITICAL: Scan incomplete (filesystem=True, process=False, ml=False)
+2026-11-07 16:41:51,218 [ERROR] [WARN]\ufe0f CRITICAL: NO SECURITY CLASSIFICATION AVAILABLE - returning SCAN_INCOMPLETE
+2026-11-07 16:41:51,218 [INFO] SCAN_COMPLETE | ID: SCN-B5DB70EDF0AB | DURATION: 0.001s (FS: 0.000s, PROC: 0.001s, ML: 0.000s) | FILES: 0 | DIRS: 0 | PROCS: 0 | PROB: 0.0 | STATE: scan_incomplete
+.2026-11-07 16:41:51,222 [INFO] SCAN_START | ID: SCN-015753D22357 | TS: 1794049911.222154 | MODE: process
+2026-11-07 16:41:51,223 [INFO] Scan scope: 0 paths
+2026-11-07 16:41:51,223 [INFO] LIVE_PROCESS_SCAN_START
+2026-11-07 16:41:51,223 [INFO] Process scanning...
+2026-11-07 16:41:51,224 [INFO] Process scan complete: 42 processes
+2026-11-07 16:41:51,224 [INFO] LIVE_PROCESS_SCAN_END
+2026-11-07 16:41:51,224 [INFO] ML_ANALYSIS_START
+2026-11-07 16:41:51,224 [INFO] ML analysis...
+2026-11-07 16:41:51,224 [INFO] [OK] ML analysis complete: SAFE (0.1200)
+2026-11-07 16:41:51,225 [INFO] ML_ANALYSIS_END
+2026-11-07 16:41:51,225 [INFO] Scan complete: SAFE (0.12 probability)
+2026-11-07 16:41:51,225 [INFO] SCAN_COMPLETE | ID: SCN-015753D22357 | DURATION: 0.003s (FS: 0.000s, PROC: 0.001s, ML: 0.001s) | FILES: 0 | DIRS: 0 | PROCS: 42 | PROB: 0.12 | STATE: safe
+.2026-11-07 16:41:51,228 [INFO] SCAN_START | ID: SCN-940C8CCD55CB | TS: 1794049911.2287078 | MODE: process
+2026-11-07 16:41:51,229 [INFO] Scan scope: 0 paths
+2026-11-07 16:41:51,229 [INFO] LIVE_PROCESS_SCAN_START
+2026-11-07 16:41:51,229 [INFO] Process scanning...
+2026-11-07 16:41:51,229 [INFO] Process scan complete: 42 processes
+2026-11-07 16:41:51,229 [INFO] LIVE_PROCESS_SCAN_END
+2026-11-07 16:41:51,230 [INFO] ML_ANALYSIS_START
+2026-11-07 16:41:51,230 [INFO] ML analysis...
+2026-11-07 16:41:51,230 [INFO] [OK] ML analysis complete: SAFE (0.1200)
+2026-11-07 16:41:51,230 [INFO] ML_ANALYSIS_END
+2026-11-07 16:41:51,230 [INFO] Scan complete: SAFE (0.12 probability)
+2026-11-07 16:41:51,231 [INFO] SCAN_COMPLETE | ID: SCN-940C8CCD55CB | DURATION: 0.002s (FS: 0.000s, PROC: 0.001s, ML: 0.001s) | FILES: 0 | DIRS: 0 | PROCS: 42 | PROB: 0.12 | STATE: safe
+............expected integer but got "??"
+    while executing
+"1652426614720<lambda> 50860 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 0 ?? ?? .!storymodepage11.!ctkframe2.!ctkframe.!ctkframe2.!storymode3d 17 ?? ?? ??"
+    invoked from within
+"if {"[1652426614720<lambda> 50860 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 0 ?? ?? .!storymodepage11.!ctkframe2.!ctkframe.!ctkframe2.!storymode3d 17 ?? ?? ??]" =..."
+    (command bound to event)
+invalid command name "1653075290368_windows_set_titlebar_icon"
+    while executing
+"1653075290368_windows_set_titlebar_icon"
+    ("after" script)
+.........2026-11-07 16:42:04,181 [INFO] Alert generated: [HIGH] simulation - [SIMULATION] Controlled Ransomware Behavior Detected
+.invalid command name "1652426613696_windows_set_titlebar_icon"
+    while executing
+"1652426613696_windows_set_titlebar_icon"
+    ("after" script)
+2026-11-07 16:42:05,990 [INFO] Dashboard page constructed.
+2026-11-07 16:42:06,009 [INFO] User requested cancellation of active scan
+2026-11-07 16:42:06,065 [INFO] Audit record skipped: no scan start was registered
+2026-11-07 16:42:06,097 [INFO] Scan cancelled; dashboard marked SCAN_INCOMPLETE
+2026-11-07 16:42:06,121 [INFO] Audit record skipped: no scan start was registered
+2026-11-07 16:42:06,166 [INFO] Scan results displayed to user
+2026-11-07 16:42:06,193 [INFO] Audit record skipped: no scan start was registered
+2026-11-07 16:42:06,218 [ERROR] Scan failed: I/O error
+.invalid command name "1652426687936_windows_set_titlebar_icon"
+    while executing
+"1652426687936_windows_set_titlebar_icon"
+    ("after" script)
+2026-11-07 16:42:09,438 [INFO] Dashboard page constructed.
+.invalid command name "1652426217280_windows_set_titlebar_icon"
+    while executing
+"1652426217280_windows_set_titlebar_icon"
+    ("after" script)
+2026-11-07 16:42:12,578 [INFO] Dashboard page constructed.
+.invalid command name "1653143250112_windows_set_titlebar_icon"
+    while executing
+"1653143250112_windows_set_titlebar_icon"
+    ("after" script)
+2026-11-07 16:42:14,928 [INFO] Dashboard page constructed.
+.invalid command name "1653160365696_windows_set_titlebar_icon"
+    while executing
+"1653160365696_windows_set_titlebar_icon"
+    ("after" script)
+2026-11-07 16:42:17,272 [INFO] Dashboard page constructed.
+.invalid command name "1653160990912_windows_set_titlebar_icon"
+    while executing
+"1653160990912_windows_set_titlebar_icon"
+    ("after" script)
+2026-11-07 16:42:19,723 [INFO] Dashboard page constructed.
+2026-11-07 16:42:19,770 [INFO] Report written: tmpxqi0axc4.json and tmpxqi0axc4.md
+2026-11-07 16:42:19,770 [INFO] Incident report exported: tmpxqi0axc4.json and tmpxqi0axc4.md
+2026-11-07 16:42:19,771 [INFO] Structured incident report written: tmpxqi0axc4.json, tmpxqi0axc4.md
+.invalid command name "1653143612992_windows_set_titlebar_icon"
+    while executing
+"1653143612992_windows_set_titlebar_icon"
+    ("after" script)
+2026-11-07 16:42:22,122 [INFO] Dashboard page constructed.
+.2026-11-07 16:42:23,857 [INFO] Threat probability: 0.3000
+2026-11-07 16:42:23,928 [INFO] Threat probability: 0.3000
+2026-11-07 16:42:23,934 [INFO] Cleaning up sandbox directory: C:\Users\<user>\Desktop\SentinalMl\temp_sandbox
+2026-11-07 16:42:23,993 [INFO] Sandbox reset completed. 11 items removed.
+2026-11-07 16:42:24,866 [INFO] Simulation 'SIM_20261107_164223' finished in 0.87s (stopped_early=False, created=10, mod=10, ren=10)
+2026-11-07 16:42:24,869 [INFO] SCAN_START | ID: SCN-63699C2A2179 | TS: 1794049944.8689933 | MODE: custom
+2026-11-07 16:42:24,869 [INFO] Scan scope: 1 paths
+2026-11-07 16:42:24,869 [INFO] FILESYSTEM_SCAN_START
+2026-11-07 16:42:24,870 [INFO] Filesystem scanning: 1 paths
+2026-11-07 16:42:24,870 [INFO] Starting filesystem scan: 1 paths
+2026-11-07 16:42:24,896 [INFO] Filesystem scan complete. Files: 11, Dirs: 1, Skipped: 0, Access Denied: 0, Time: 0.03s
+2026-11-07 16:42:24,897 [INFO] Filesystem scan complete: 11 files, 1 dirs
+2026-11-07 16:42:24,897 [INFO] FILESYSTEM_SCAN_END
+2026-11-07 16:42:24,897 [INFO] LIVE_PROCESS_SCAN_START
+2026-11-07 16:42:24,898 [INFO] Process scanning...
+2026-11-07 16:42:24,898 [INFO] Starting live behavioral scan...
+2026-11-07 16:42:25,225 [INFO] Process snapshot: 354 processes
+2026-11-07 16:42:25,878 [INFO] Entropy: 11 files, avg=7.60, max=7.91, high=10
+2026-11-07 16:42:28,618 [INFO] Network: 216 connections, 36 external IPs
+2026-11-07 16:42:28,637 [INFO] Features extracted:
+2026-11-07 16:42:28,638 [INFO]   total_processes                     = 354.00
+2026-11-07 16:42:28,639 [INFO]   suspicious_process_count            = 0.00
+2026-11-07 16:42:28,639 [INFO]   avg_entropy                         = 7.60
+2026-11-07 16:42:28,639 [INFO]   max_entropy                         = 7.91
+2026-11-07 16:42:28,639 [INFO]   high_entropy_region_count           = 10.00
+2026-11-07 16:42:28,640 [INFO]   malfind_injection_count             = 0.00
+2026-11-07 16:42:28,640 [INFO]   crypto_dll_count                    = 163.00
+2026-11-07 16:42:28,640 [INFO]   cmd_vssadmin_count                  = 0.00
+2026-11-07 16:42:28,640 [INFO]   network_connection_count            = 216.00
+2026-11-07 16:42:28,640 [INFO]   unique_external_ips                 = 36.00
+2026-11-07 16:42:28,640 [INFO]   file_handle_count                   = 98502.00
+2026-11-07 16:42:28,641 [INFO]   registry_handle_count               = 52.00
+2026-11-07 16:42:28,641 [INFO]   orphan_process_count                = 14.00
+2026-11-07 16:42:28,642 [INFO]   powershell_process_count            = 0.00
+2026-11-07 16:42:28,642 [INFO]   unsigned_module_count               = 0.00
+2026-11-07 16:42:28,642 [INFO]   suspicious_mutex_count              = 16.00
+2026-11-07 16:42:28,642 [INFO]   abnormal_privilege_count            = 4.00
+2026-11-07 16:42:28,642 [INFO]   suspicious_thread_count             = 0.00
+2026-11-07 16:42:28,642 [INFO]   defender_tampering_count            = 0.00
+2026-11-07 16:42:28,642 [INFO] Live scan complete. Duration: 3.74s, Processes: 354, Errors: 0
+2026-11-07 16:42:28,643 [INFO] Process scan complete: 354 processes
+2026-11-07 16:42:28,644 [INFO] LIVE_PROCESS_SCAN_END
+2026-11-07 16:42:28,644 [INFO] ML_ANALYSIS_START
+2026-11-07 16:42:28,644 [INFO] ML analysis...
+2026-11-07 16:42:28,709 [INFO] Threat probability: 0.5200
+2026-11-07 16:42:28,709 [INFO] [OK] ML analysis complete: WARNING (0.5200)
+2026-11-07 16:42:28,709 [INFO] ML_ANALYSIS_END
+2026-11-07 16:42:28,711 [INFO] WARNING: Suspicious activity detected (0.52; evidence: high_entropy_region_count=10, max_entropy=7.91)
+2026-11-07 16:42:28,711 [INFO] SCAN_COMPLETE | ID: SCN-63699C2A2179 | DURATION: 3.841s (FS: 0.028s, PROC: 3.746s, ML: 0.066s) | FILES: 11 | DIRS: 1 | PROCS: 354 | PROB: 0.52 | STATE: threat_detected
+2026-11-07 16:42:28,716 [INFO] Cleaning up sandbox directory: C:\Users\<user>\Desktop\SentinalMl\temp_sandbox
+2026-11-07 16:42:28,778 [INFO] Sandbox reset completed. 11 items removed.
+..invalid command name "1653117515264_revert_withdraw_after_windows_set_titlebar_color"
+    while executing
+"1653117515264_revert_withdraw_after_windows_set_titlebar_color"
+    ("after" script)
+invalid command name "1653117513344_windows_set_titlebar_icon"
+    while executing
+"1653117513344_windows_set_titlebar_icon"
+    ("after" script)
+2026-11-07 16:42:29,371 [INFO] Config loaded. setup_done=True
+2026-11-07 16:42:29,597 [INFO] Instantiating page: dashboard
+2026-11-07 16:42:30,528 [INFO] Dashboard page constructed.
+2026-11-07 16:42:30,528 [INFO] Dashboard geometry/layout completed.
+2026-11-07 16:42:32,030 [INFO] MainWindow ready. Entering mainloop.
+.2026-11-07 16:42:33,367 [INFO] Config loaded. setup_done=True
+2026-11-07 16:42:33,579 [INFO] Instantiating page: dashboard
+2026-11-07 16:42:34,402 [INFO] Dashboard page constructed.
+2026-11-07 16:42:34,402 [INFO] Dashboard geometry/layout completed.
+2026-11-07 16:42:36,233 [INFO] MainWindow ready. Entering mainloop.
+2026-11-07 16:42:36,240 [INFO] Instantiating page: threats
+2026-11-07 16:42:36,756 [INFO] Instantiating page: ransomware
+2026-11-07 16:42:43,216 [ERROR] Failed to destroy page during shutdown
+Traceback (most recent call last):
+  File "C:\Users\<user>\Desktop\SentinalMl\gui\main_window.py", line 298, in destroy
+    page.destroy()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\<user>\Desktop\SentinalMl\gui\pages\threats.py", line 88, in destroy
+    super().destroy()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\customtkinter\windows\widgets\core_widget_classes\ctk_base_class.py", line 98, in destroy
+    tkinter.Frame.destroy(self)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Program Files\Python314\Lib\tkinter\__init__.py", line 2816, in destroy
+    Misc.destroy(self)
+    ~~~~~~~~~~~~^^^^^^
+  File "C:\Program Files\Python314\Lib\tkinter\__init__.py", line 703, in destroy
+    self.tk.deletecommand(name)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+_tkinter.TclError: can't delete Tcl command
+2026-11-07 16:42:43,824 [ERROR] Failed to destroy page during shutdown
+Traceback (most recent call last):
+  File "C:\Users\<user>\Desktop\SentinalMl\gui\main_window.py", line 298, in destroy
+    page.destroy()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\<user>\Desktop\SentinalMl\gui\pages\ransomware.py", line 317, in destroy
+    super().destroy()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\<user>\AppData\Roaming\Python\Python314\site-packages\customtkinter\windows\widgets\core_widget_classes\ctk_base_class.py", line 98, in destroy
+    tkinter.Frame.destroy(self)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Program Files\Python314\Lib\tkinter\__init__.py", line 2816, in destroy
+    Misc.destroy(self)
+    ~~~~~~~~~~~~^^^^^^
+  File "C:\Program Files\Python314\Lib\tkinter\__init__.py", line 703, in destroy
+    self.tk.deletecommand(name)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+_tkinter.TclError: can't delete Tcl command
+.2026-11-07 16:42:45,246 [INFO] Dashboard page constructed.
+.invalid command name "1653076577600_windows_set_titlebar_icon"
+    while executing
+"1653076577600_windows_set_titlebar_icon"
+    ("after" script)
+2026-11-07 16:42:48,165 [INFO] Dashboard page constructed.
+.invalid command name "1653117300032_windows_set_titlebar_icon"
+    while executing
+"1653117300032_windows_set_titlebar_icon"
+    ("after" script)
+.invalid command name "1653050806016_windows_set_titlebar_icon"
+    while executing
+"1653050806016_windows_set_titlebar_icon"
+    ("after" script)
+invalid command name "1653070197824_animate"
+    while executing
+"1653070197824_animate"
+    ("after" script)
+.invalid command name "1653071925312_windows_set_titlebar_icon"
+    while executing
+"1653071925312_windows_set_titlebar_icon"
+    ("after" script)
+invalid command name "1653072331520_animate"
+    while executing
+"1653072331520_animate"
+    ("after" script)
+2026-11-07 16:42:58,154 [INFO] Dashboard page constructed.
+2026-11-07 16:43:00,545 [INFO] Dashboard page constructed.
+2026-11-07 16:43:02,311 [INFO] Dashboard page constructed.
+2026-11-07 16:43:04,124 [INFO] Dashboard page constructed.
+2026-11-07 16:43:05,878 [INFO] Dashboard page constructed.
+.2026-11-07 16:43:06,850 [INFO] Simulation 'SIM_20261107_164306' finished in 0.15s (stopped_early=False, created=5, mod=5, ren=5)
+2026-11-07 16:43:06,855 [INFO] Cleaning up sandbox directory: C:\Users\<user>\Desktop\SentinalMl\temp_test_unified_sandbox
+2026-11-07 16:43:06,876 [INFO] Sandbox reset completed. 6 items removed.
+2026-11-07 16:43:06,994 [INFO] Simulation 'SIM_20261107_164306' finished in 0.12s (stopped_early=False, created=5, mod=5, ren=5)
+2026-11-07 16:43:06,998 [INFO] Cleaning up sandbox directory: C:\Users\<user>\Desktop\SentinalMl\temp_test_unified_sandbox
+2026-11-07 16:43:07,022 [INFO] Sandbox reset completed. 6 items removed.
+2026-11-07 16:43:07,138 [INFO] Simulation 'SIM_20261107_164307' finished in 0.11s (stopped_early=False, created=5, mod=5, ren=5)
+2026-11-07 16:43:07,141 [INFO] Cleaning up sandbox directory: C:\Users\<user>\Desktop\SentinalMl\temp_test_unified_sandbox
+2026-11-07 16:43:07,157 [INFO] Sandbox reset completed. 6 items removed.
+2026-11-07 16:43:07,160 [INFO] Cleaning up sandbox directory: C:\Users\<user>\Desktop\SentinalMl\temp_test_unified_sandbox
+2026-11-07 16:43:07,161 [INFO] Sandbox reset completed. 0 items removed.
+.2026-11-07 16:43:08,863 [INFO] Dashboard page constructed.
+2026-11-07 16:43:08,982 [INFO] Report written: tmp16p15m1u.json and tmp16p15m1u.md
+2026-11-07 16:43:08,983 [INFO] Incident report exported: tmp16p15m1u.json and tmp16p15m1u.md
+2026-11-07 16:43:08,988 [INFO] Structured incident report written: tmp16p15m1u.json, tmp16p15m1u.md
+.invalid command name "1652427770368_windows_set_titlebar_icon"
+    while executing
+"1652427770368_windows_set_titlebar_icon"
+    ("after" script)
+2026-11-07 16:43:11,615 [INFO] Dashboard page constructed.
+..2026-11-07 16:43:13,094 [INFO] Scan cancellation requested
+2026-11-07 16:43:13,094 [INFO] Cancellation requested
+2026-11-07 16:43:13,095 [INFO] Scan cancelled prior to start
+invalid command name "1652427334208_windows_set_titlebar_icon"
+    while executing
+"1652427334208_windows_set_titlebar_icon"
+    ("after" script)
+2026-11-07 16:43:14,156 [INFO] Dashboard page constructed.
+2026-11-07 16:43:14,168 [INFO] Audit record skipped: no scan start was registered
+2026-11-07 16:43:14,184 [INFO] Scan cancelled; dashboard marked SCAN_INCOMPLETE
+.invalid command name "1653071713344_windows_set_titlebar_icon"
+    while executing
+"1653071713344_windows_set_titlebar_icon"
+    ("after" script)
+2026-11-07 16:43:15,851 [INFO] Dashboard page constructed.
+2026-11-07 16:43:15,878 [INFO] Audit record skipped: no scan start was registered
+2026-11-07 16:43:15,906 [INFO] Scan results displayed to user
+2026-11-07 16:43:15,907 [ERROR] Model output contract violation: Probability 16.46 violates model contract bounds [0.0, 1.0]
+.invalid command name "1653116818944_windows_set_titlebar_icon"
+    while executing
+"1653116818944_windows_set_titlebar_icon"
+    ("after" script)
+2026-11-07 16:43:17,495 [INFO] Dashboard page constructed.
+2026-11-07 16:43:17,513 [INFO] Audit record skipped: no scan start was registered
+2026-11-07 16:43:17,534 [ERROR] Scan failed: Test permission denied failure
+.invalid command name "1653070715456_windows_set_titlebar_icon"
+    while executing
+"1653070715456_windows_set_titlebar_icon"
+    ("after" script)
+2026-11-07 16:43:19,753 [INFO] Dashboard page constructed.
+2026-11-07 16:43:19,765 [INFO] Scan audit AUD-58c5d87d8d3c4a6da9ba76807fd11f8e created (SAFE)
+.invalid command name "1653073205248_windows_set_titlebar_icon"
+    while executing
+"1653073205248_windows_set_titlebar_icon"
+    ("after" script)
+2026-11-07 16:43:23,360 [INFO] Dashboard page constructed.
+2026-11-07 16:43:23,374 [INFO] Scan audit AUD-318d89b7a8dd406fbf56acc3ed7a8af8 created (SAFE)
+2026-11-07 16:43:23,387 [INFO] Scan results displayed to user
+2026-11-07 16:43:23,396 [INFO] Scan audit AUD-318d89b7a8dd406fbf56acc3ed7a8af8 updated (SAFE)
+2026-11-07 16:43:23,412 [INFO] Scan results displayed to user
+.invalid command name "1653075723840_windows_set_titlebar_icon"
+    while executing
+"1653075723840_windows_set_titlebar_icon"
+    ("after" script)
+2026-11-07 16:43:24,471 [INFO] Dashboard page constructed.
+2026-11-07 16:43:24,487 [INFO] Scan audit AUD-d2eca50bb5924681bb515165ed83d7d4 created (SAFE)
+2026-11-07 16:43:24,512 [INFO] Scan results displayed to user
+2026-11-07 16:43:24,527 [INFO] Scan audit AUD-81e50ef95dd34a949257ce3e517970fb created (WARNING)
+2026-11-07 16:43:24,543 [INFO] Alert generated: [HIGH] simulation - [SIMULATION] Suspicious Activity Detected
+2026-11-07 16:43:24,634 [INFO] Alert generated for threat level: WARNING
+2026-11-07 16:43:24,645 [INFO] Scan results displayed to user
+2026-11-07 16:43:24,718 [INFO] Report written: tmp2y6q1fxe.json and tmp2y6q1fxe.md
+2026-11-07 16:43:24,720 [INFO] Incident report exported: tmp2y6q1fxe.json and tmp2y6q1fxe.md
+2026-11-07 16:43:24,720 [INFO] Structured incident report written: tmp2y6q1fxe.json, tmp2y6q1fxe.md
+2026-11-07 16:43:24,758 [INFO] Report written: tmpla_yc8pt.json and tmpla_yc8pt.md
+2026-11-07 16:43:24,759 [INFO] Incident report exported: tmpla_yc8pt.json and tmpla_yc8pt.md
+2026-11-07 16:43:24,759 [INFO] Structured incident report written: tmpla_yc8pt.json, tmpla_yc8pt.md
+.2026-11-07 16:43:26,017 [INFO] Simulation 'SIM_20261107_164325' finished in 0.08s (stopped_early=False, created=3, mod=3, ren=3)
+2026-11-07 16:43:26,018 [INFO] SCAN_START | ID: SCN-F9BCA1E92C0C | TS: 1794050006.0182226 | MODE: custom
+2026-11-07 16:43:26,018 [INFO] Scan scope: 1 paths
+2026-11-07 16:43:26,020 [INFO] FILESYSTEM_SCAN_START
+2026-11-07 16:43:26,020 [INFO] Filesystem scanning: 1 paths
+2026-11-07 16:43:26,020 [INFO] Starting filesystem scan: 1 paths
+2026-11-07 16:43:26,023 [INFO] Filesystem scan complete. Files: 4, Dirs: 1, Skipped: 0, Access Denied: 0, Time: 0.00s
+2026-11-07 16:43:26,023 [INFO] Filesystem scan complete: 4 files, 1 dirs
+2026-11-07 16:43:26,024 [INFO] FILESYSTEM_SCAN_END
+2026-11-07 16:43:26,024 [INFO] LIVE_PROCESS_SCAN_START
+2026-11-07 16:43:26,024 [INFO] Process scanning...
+2026-11-07 16:43:26,024 [INFO] Starting live behavioral scan...
+2026-11-07 16:43:26,115 [INFO] Process snapshot: 348 processes
+2026-11-07 16:43:26,216 [INFO] Entropy: 4 files, avg=7.05, max=7.91, high=3
+2026-11-07 16:43:27,164 [INFO] Network: 172 connections, 35 external IPs
+2026-11-07 16:43:27,176 [INFO] Features extracted:
+2026-11-07 16:43:27,176 [INFO]   total_processes                     = 348.00
+2026-11-07 16:43:27,176 [INFO]   suspicious_process_count            = 0.00
+2026-11-07 16:43:27,176 [INFO]   avg_entropy                         = 7.05
+2026-11-07 16:43:27,176 [INFO]   max_entropy                         = 7.91
+2026-11-07 16:43:27,177 [INFO]   high_entropy_region_count           = 3.00
+2026-11-07 16:43:27,177 [INFO]   malfind_injection_count             = 0.00
+2026-11-07 16:43:27,177 [INFO]   crypto_dll_count                    = 158.00
+2026-11-07 16:43:27,177 [INFO]   cmd_vssadmin_count                  = 0.00
+2026-11-07 16:43:27,177 [INFO]   network_connection_count            = 172.00
+2026-11-07 16:43:27,177 [INFO]   unique_external_ips                 = 35.00
+2026-11-07 16:43:27,178 [INFO]   file_handle_count                   = 97294.00
+2026-11-07 16:43:27,178 [INFO]   registry_handle_count               = 52.00
+2026-11-07 16:43:27,178 [INFO]   orphan_process_count                = 14.00
+2026-11-07 16:43:27,178 [INFO]   powershell_process_count            = 0.00
+2026-11-07 16:43:27,178 [INFO]   unsigned_module_count               = 0.00
+2026-11-07 16:43:27,178 [INFO]   suspicious_mutex_count              = 15.00
+2026-11-07 16:43:27,178 [INFO]   abnormal_privilege_count            = 4.00
+2026-11-07 16:43:27,179 [INFO]   suspicious_thread_count             = 0.00
+2026-11-07 16:43:27,179 [INFO]   defender_tampering_count            = 0.00
+2026-11-07 16:43:27,179 [INFO] Live scan complete. Duration: 1.15s, Processes: 348, Errors: 0
+2026-11-07 16:43:27,180 [INFO] Process scan complete: 348 processes
+2026-11-07 16:43:27,180 [INFO] LIVE_PROCESS_SCAN_END
+2026-11-07 16:43:27,180 [INFO] ML_ANALYSIS_START
+2026-11-07 16:43:27,180 [INFO] ML analysis...
+2026-11-07 16:43:27,219 [INFO] Threat probability: 0.3400
+2026-11-07 16:43:27,219 [INFO] [OK] ML analysis complete: SAFE (0.3400)
+2026-11-07 16:43:27,220 [INFO] ML_ANALYSIS_END
+2026-11-07 16:43:27,220 [INFO] Scan complete: SAFE (0.34 probability)
+2026-11-07 16:43:27,220 [INFO] SCAN_COMPLETE | ID: SCN-F9BCA1E92C0C | DURATION: 1.202s (FS: 0.004s, PROC: 1.156s, ML: 0.040s) | FILES: 4 | DIRS: 1 | PROCS: 348 | PROB: 0.34 | STATE: safe
+2026-11-07 16:43:27,224 [INFO] Cleaning up sandbox directory: C:\Users\<user>\Desktop\SentinalMl\temp_test_unified_sandbox
+2026-11-07 16:43:27,239 [INFO] Sandbox reset completed. 4 items removed.
+2026-11-07 16:43:27,242 [INFO] Cleaning up sandbox directory: C:\Users\<user>\Desktop\SentinalMl\temp_test_unified_sandbox
+2026-11-07 16:43:27,243 [INFO] Sandbox reset completed. 0 items removed.
+..2026-11-07 16:43:27,519 [INFO] Simulation 'SIM_20261107_164327' finished in 0.27s (stopped_early=False, created=10, mod=10, ren=10)
+2026-11-07 16:43:27,525 [INFO] Cleaning up sandbox directory: C:\Users\<user>\Desktop\SentinalMl\temp_test_unified_sandbox
+2026-11-07 16:43:27,566 [INFO] Sandbox reset completed. 11 items removed.
+2026-11-07 16:43:27,571 [INFO] Cleaning up sandbox directory: C:\Users\<user>\Desktop\SentinalMl\temp_test_unified_sandbox
+2026-11-07 16:43:27,572 [INFO] Sandbox reset completed. 0 items removed.
+..invalid command name "1653044924992_windows_set_titlebar_icon"
+    while executing
+"1653044924992_windows_set_titlebar_icon"
+    ("after" script)
+2026-11-07 16:43:27,974 [INFO] Config loaded. setup_done=True
+2026-11-07 16:43:28,209 [INFO] Instantiating page: dashboard
+2026-11-07 16:43:29,204 [INFO] Dashboard page constructed.
+2026-11-07 16:43:29,204 [INFO] Dashboard geometry/layout completed.
+2026-11-07 16:43:30,455 [INFO] MainWindow ready. Entering mainloop.
+2026-11-07 16:43:30,459 [INFO] Startup animation started (target duration: 5000 ms).
+2026-11-07 16:43:30,489 [INFO] Startup animation completed.
+2026-11-07 16:43:30,489 [INFO] Dashboard visible after animation cleanup.
+.2026-11-07 16:43:33,264 [INFO] Dashboard page constructed.
+.invalid command name "1653142756352_windows_set_titlebar_icon"
+    while executing
+"1653142756352_windows_set_titlebar_icon"
+    ("after" script)
+2026-11-07 16:43:36,312 [INFO] Dashboard page constructed.
+2026-11-07 16:43:37,019 [INFO] Report written: tmpjzsupwlu.json and tmpjzsupwlu.md
+2026-11-07 16:43:37,020 [INFO] Incident report exported: tmpjzsupwlu.json and tmpjzsupwlu.md
+2026-11-07 16:43:37,020 [INFO] Structured incident report written: tmpjzsupwlu.json, tmpjzsupwlu.md
+.invalid command name "1653069576960_windows_set_titlebar_icon"
+    while executing
+"1653069576960_windows_set_titlebar_icon"
+    ("after" script)
+2026-11-07 16:43:39,221 [INFO] Dashboard page constructed.
+.invalid command name "1652427049664_windows_set_titlebar_icon"
+    while executing
+"1652427049664_windows_set_titlebar_icon"
+    ("after" script)
+2026-11-07 16:43:44,286 [INFO] Dashboard page constructed.
+.2026-11-07 16:43:53,448 [INFO] Dashboard page constructed.
+2026-11-07 16:43:57,010 [INFO] User initiated Fast Live Scan (Host) [token=f6cd8cd4-c012-415c-b3a7-2fe84c36c4d7]
+2026-11-07 16:43:57,055 [INFO] SCAN_START | ID: SCN-2DAD363016A5 | TS: 1794050037.0554996 | MODE: quick
+2026-11-07 16:43:57,057 [INFO] Quick scan: 4 monitored directories
+2026-11-07 16:43:57,057 [INFO] Scan scope: 4 paths
+2026-11-07 16:43:57,057 [INFO] FILESYSTEM_SCAN_START
+2026-11-07 16:43:57,057 [INFO] Filesystem scanning: 4 paths
+2026-11-07 16:43:57,057 [INFO] Starting filesystem scan: 4 paths
+2026-11-07 16:43:57,130 [INFO] Filesystem scan complete. Files: 34, Dirs: 4, Skipped: 3, Access Denied: 0, Time: 0.07s
+2026-11-07 16:43:57,131 [INFO] Filesystem scan complete: 34 files, 4 dirs
+2026-11-07 16:43:57,131 [INFO] FILESYSTEM_SCAN_END
+2026-11-07 16:43:57,132 [INFO] LIVE_PROCESS_SCAN_START
+2026-11-07 16:43:57,132 [INFO] Process scanning...
+2026-11-07 16:43:57,132 [INFO] Starting live behavioral scan...
+2026-11-07 16:43:57,303 [INFO] Process snapshot: 346 processes
+2026-11-07 16:43:57,509 [INFO] User requested cancellation of active scan
+2026-11-07 16:43:57,509 [INFO] Scan cancellation requested
+2026-11-07 16:43:57,509 [INFO] Cancellation requested
+2026-11-07 16:43:57,511 [INFO] Entropy: 60 files, avg=4.79, max=5.75, high=0
+2026-11-07 16:43:57,512 [INFO] Scan cancelled after entropy analysis
+2026-11-07 16:43:57,512 [ERROR] Process scanning failed
+2026-11-07 16:43:57,671 [INFO] Scan audit AUD-cfd2f5822d624e96a579198c1c620ecf created (INCONCLUSIVE)
+2026-11-07 16:43:57,684 [INFO] Scan cancelled; dashboard marked SCAN_INCOMPLETE
+.2026-11-07 16:44:03,838 [INFO] Dashboard page constructed.
+2026-11-07 16:44:07,389 [INFO] User initiated Fast Live Scan (Host) [token=71a2ab57-e31d-4256-84d0-f43d750e2be7]
+2026-11-07 16:44:07,470 [INFO] SCAN_START | ID: SCN-679E0318116E | TS: 1794050047.4700391 | MODE: quick
+2026-11-07 16:44:07,471 [INFO] Quick scan: 4 monitored directories
+2026-11-07 16:44:07,471 [INFO] Scan scope: 4 paths
+2026-11-07 16:44:07,472 [INFO] FILESYSTEM_SCAN_START
+2026-11-07 16:44:07,472 [INFO] Filesystem scanning: 4 paths
+2026-11-07 16:44:07,474 [INFO] Starting filesystem scan: 4 paths
+2026-11-07 16:44:07,582 [INFO] Filesystem scan complete. Files: 34, Dirs: 4, Skipped: 3, Access Denied: 0, Time: 0.10s
+2026-11-07 16:44:07,586 [INFO] Filesystem scan complete: 34 files, 4 dirs
+2026-11-07 16:44:07,586 [INFO] FILESYSTEM_SCAN_END
+2026-11-07 16:44:07,586 [INFO] LIVE_PROCESS_SCAN_START
+2026-11-07 16:44:07,586 [INFO] Process scanning...
+2026-11-07 16:44:07,587 [INFO] Starting live behavioral scan...
+2026-11-07 16:44:07,758 [INFO] Process snapshot: 349 processes
+2026-11-07 16:44:07,925 [WARNING] Scan already running, ignoring duplicate start click.
+2026-11-07 16:44:07,926 [WARNING] Scan already running, ignoring duplicate start click.
+2026-11-07 16:44:07,926 [INFO] User requested cancellation of active scan
+2026-11-07 16:44:07,926 [INFO] Scan cancellation requested
+2026-11-07 16:44:07,926 [INFO] Cancellation requested
+2026-11-07 16:44:07,928 [INFO] Entropy: 83 files, avg=4.78, max=5.75, high=0
+2026-11-07 16:44:07,929 [INFO] Scan cancelled after entropy analysis
+2026-11-07 16:44:07,929 [ERROR] Process scanning failed
+2026-11-07 16:44:08,090 [INFO] Scan audit AUD-ee85aa39b0de44ef8fc2598e13937b1e created (INCONCLUSIVE)
+2026-11-07 16:44:08,106 [INFO] Scan cancelled; dashboard marked SCAN_INCOMPLETE
+.2026-11-07 16:44:13,967 [INFO] Dashboard page constructed.
+2026-11-07 16:44:15,498 [INFO] User initiated Fast Live Scan (Host) [token=19601288-9652-48a3-8a96-5dba2493a5a3]
+2026-11-07 16:44:15,506 [INFO] SCAN_START | ID: SCN-532B5ABB7017 | TS: 1794050055.5065556 | MODE: quick
+2026-11-07 16:44:15,506 [INFO] Quick scan: 4 monitored directories
+2026-11-07 16:44:15,507 [INFO] Scan scope: 4 paths
+2026-11-07 16:44:15,507 [INFO] FILESYSTEM_SCAN_START
+2026-11-07 16:44:15,507 [INFO] Filesystem scanning: 4 paths
+2026-11-07 16:44:15,507 [INFO] Starting filesystem scan: 4 paths
+2026-11-07 16:44:15,521 [INFO] Filesystem scan complete. Files: 34, Dirs: 4, Skipped: 3, Access Denied: 0, Time: 0.01s
+2026-11-07 16:44:15,521 [INFO] Filesystem scan complete: 34 files, 4 dirs
+2026-11-07 16:44:15,522 [INFO] FILESYSTEM_SCAN_END
+2026-11-07 16:44:15,522 [INFO] LIVE_PROCESS_SCAN_START
+2026-11-07 16:44:15,522 [INFO] Process scanning...
+2026-11-07 16:44:15,522 [INFO] Starting live behavioral scan...
+2026-11-07 16:44:15,575 [INFO] Process snapshot: 355 processes
+2026-11-07 16:44:15,596 [INFO] User requested cancellation of active scan
+2026-11-07 16:44:15,596 [INFO] Scan cancellation requested
+2026-11-07 16:44:15,596 [INFO] Cancellation requested
+2026-11-07 16:44:15,596 [INFO] Entropy: 18 files, avg=4.63, max=5.75, high=0
+2026-11-07 16:44:15,596 [INFO] Scan cancelled after entropy analysis
+2026-11-07 16:44:15,596 [ERROR] Process scanning failed
+2026-11-07 16:44:15,622 [INFO] Scan audit AUD-13181d29f8384611a8c4003092affea1 created (INCONCLUSIVE)
+2026-11-07 16:44:15,649 [INFO] Scan cancelled; dashboard marked SCAN_INCOMPLETE
+.2026-11-07 16:44:23,339 [INFO] Dashboard page constructed.
+.
+----------------------------------------------------------------------
+Ran 618 tests in 406.592s
+
+OK (skipped=1)
+
+========================================================
+SentinelML V2 — Model Training Pipeline (Schema 2.0.0)
+========================================================
+
+[WARN] No external dataset supplied. Checking for local empirical data...
+[CRITICAL] DATA BLOCKER: Training aborted because verified empirical telemetry is missing.

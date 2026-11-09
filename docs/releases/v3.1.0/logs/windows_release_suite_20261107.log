@@ -1,0 +1,23 @@
+........................................................................ [ 19%]
+..............................................ss........................ [ 39%]
+........................................................................ [ 58%]
+........................................................................ [ 78%]
+.................s...................................................... [ 97%]
+.........                                                                [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_lbs1_inotify.py:134: inotify requires Linux
+SKIPPED [1] tests\test_lbs1_inotify.py:148: inotify requires Linux
+SKIPPED [1] tests\test_scan_audit.py:270: Tk unavailable: Can't find a usable init.tcl in the following directories: 
+    {C:\Program Files\Python314\tcl\tcl8.6}
+
+C:/Program Files/Python314/tcl/tcl8.6/init.tcl: couldn't read file "C:/Program Files/Python314/tcl/tcl8.6/init.tcl": No error
+couldn't read file "C:/Program Files/Python314/tcl/tcl8.6/init.tcl": No error
+    while executing
+"source {C:/Program Files/Python314/tcl/tcl8.6/init.tcl}"
+    ("uplevel" body line 1)
+    invoked from within
+"uplevel #0 [list source $tclfile]"
+
+
+This probably means that Tcl wasn't installed properly.
+366 passed, 3 skipped in 161.35s (0:02:41)

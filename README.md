@@ -21,8 +21,40 @@
 
 ---
 
-## What's new in v3.1.0 — Kali Linux Compatibility
+## What's new in v3.1.0 — Kali Linux Compatibility and Catalog-Signed Verification
 
+- **Catalog-signed Authenticode verification (Windows).** A file with no embedded
+  signature is now checked against the OS catalog: `CryptCATAdminAcquireContext2`, a live
+  OS digest via `CryptCATAdminCalcHashFromFileHandle2`, catalog membership via
+  `CryptCATAdminEnumCatalogFromHash`, and the detached PKCS#7 container verified with
+  `CryptQueryObject`, `CertGetCertificateChain` and `CertVerifyCertificateChainPolicy`.
+  The new `catalog_signed` status is an **upgrade only** — returned only when both catalog
+  membership and a trusted chain are verified. Files without catalog coverage remain
+  `unsigned`. Caching is bounded in memory (512 signature entries, 64 catalog-trust entries).
+- **Staging-path false-positive remediation.** Authenticode vendor binaries in staging
+  paths no longer inflate `unsigned_module_count`. A crypt32 fallback built on
+  `CertGetCertificateChain` and `CertVerifyCertificateChainPolicy` covers hosts where
+  `WinVerifyTrust` has no provider.
+- **Per-process detection evidence.** The rows behind each warning-gate feature — PID,
+  process name, image path, signature status, signer and reason — are persisted into the
+  scan result and the audit record (capped at 8 rows per feature) and rendered in the
+  dashboard audit detail view. Absent or malformed evidence renders as "no per-process
+  evidence recorded"; it never invents a finding.
+- **Verifier-state and certificate-revocation disclosure.** The dashboard names which
+  signature verifier ran (`available`, `chain_fallback`, `unavailable`, `unsupported`) and
+  explicitly discloses that the crypt32 fallback does **not** check certificate revocation
+  status. An `unavailable` verifier is labelled "suspicious statuses mean unverifiable",
+  not a detection.
+- **Audit and evidence integrity.** Additive audit schema keys (`detection_evidence`,
+  `signature_verifier_state`) keep legacy records loading and appending unchanged
+  (6 regression tests). The withheld-verdict contract returns `INCONCLUSIVE` for borderline
+  live-host scans (`0.50 <= p < 0.90`) with no corroborating indicator; `CRITICAL`
+  (`p >= 0.90`) and sandbox simulations are untouched. The benign-bulk scenario lab
+  assertion accepts `INCONCLUSIVE` as a non-false-positive state when zero files are
+  flagged. Added 119 false-positive evidence-gate tests (25 subtests) and 4 verdict-contract
+  tests. The model, scaler, metrics and predictor artifacts, the 19-feature ordering and
+  the 0.50/0.90 thresholds are unchanged; `scanner/live_scanner.py` was re-pinned for the
+  authorized catalog implementation (see [Frozen artifacts](#frozen-artifacts)).
 - **Kali Linux verified.** The app was launched and exercised on Kali GNU/Linux Rolling
   2026.1 (kernel 6.18.12+kali-amd64, Python 3.13.12, Tk 8.6) on a headless Xvfb display:
   startup animation, dashboard, host monitoring, Guard, SOC feed, Live Host Scan page,
@@ -50,8 +82,8 @@
 
 | Platform | Status in v3.1.0 | Sensor coverage | Evidence |
 |---|---|---|---|
-| **Windows 10/11 (64-bit)** | Verified (primary target) | 19/19 | 357 passed, 2 skipped, 0 failed in the release suite |
-| **Kali Linux 2026.1 (x86_64)** | Verified from source (headless Xvfb) | 14–15/19 at runtime | 355 passed, 4 skipped, 0 failed; full demo audit |
+| **Windows 10/11 (64-bit)** | Verified (primary target) | 19/19 | Release suite: **366 passed, 3 skipped, 0 failed**. Full suite: **900 passed, 15 skipped, 0 failed** (commit `8642e6a`, 2026-11-07) |
+| **Kali Linux 2026.1 (x86_64)** | Verified from source (headless Xvfb) on **2026-10-30 only** | 14–15/19 at runtime | 355 passed, 4 skipped, 0 failed — **historical; not re-verified** for commit `8642e6a` |
 | **Ubuntu 22.04 / 24.04** | Instructions supplied; not re-validated for this release | ~15/19 | Prior WSL2 work only; no v3.1.0 evidence |
 | **macOS 12+** | Code-ready, **unverified** | ~15/19 | No physical Mac testing |
 
@@ -111,9 +143,9 @@ prebuilt Linux binary.
 | Outcome | Meaning |
 |---|---|
 | `SAFE` | Every required input succeeded and model probability < 0.50 |
-| `WARNING` | Probability 0.50 – 0.90 |
-| `CRITICAL` | Probability ≥ 0.90 |
-| `INCONCLUSIVE` / `LIMITED COVERAGE` | One or more required sensors unavailable (typical on Linux). The ML number is labelled "model output only" and the host is **not certified safe** |
+| `WARNING` | Probability 0.50 – 0.90 **with** a corroborating behavioral indicator (high-entropy region, shadow-copy tampering, code injection, Defender tampering or a staged executable) |
+| `CRITICAL` | Probability ≥ 0.90 — not gated by corroboration |
+| `INCONCLUSIVE` / `LIMITED COVERAGE` | Either (a) one or more required sensors unavailable (typical on Linux), or (b) a borderline live-host probability (0.50 – 0.90) with **no** corroborating indicator, so the verdict is withheld. The ML number is labelled "model output only" and the host is **not certified safe** |
 | `ANALYSIS_ERROR` | Process extraction or ML evaluation failed. Never presented as `SAFE`; no probability is fabricated |
 | `CANCELLED` | User cancellation; no verdict is issued |
 
@@ -135,8 +167,10 @@ GUI (CustomTkinter)
   └─ Audit store / alerts / incident reports
 ```
 
-Frozen Windows artifacts (model, scaler, metrics, predictor and live scanner) are unchanged
-in v3.1.0. See [Frozen artifacts](#frozen-artifacts).
+The frozen ML artifacts (model, scaler, metrics, predictor), the 19-feature ordering and the
+0.50/0.90 thresholds are unchanged in v3.1.0. `scanner/live_scanner.py` was extended with the
+authorized catalog-signed verification and its recorded hash was re-pinned to match.
+See [Frozen artifacts](#frozen-artifacts).
 
 ---
 
@@ -161,17 +195,59 @@ in v3.1.0. See [Frozen artifacts](#frozen-artifacts).
 
 ## Testing and evidence
 
-Release suite: 359 tests across 17 files (13 LBS-1 files plus scan audit, process-only,
-INCONCLUSIVE handling and unified dashboard tests).
+Two distinct suites are reported below. **They are not interchangeable.**
+
+- **Release suite** — a 17-file subset: the 13 `test_lbs1_*.py` files plus
+  `test_scan_audit.py`, `test_scan_engine_process_only.py`, `test_inconclusive_handling.py`
+  and `test_unified_dashboard.py`. **369 tests** as of commit `8642e6a` (359 on 2026-10-30;
+  that commit added 6 legacy-audit and 4 verdict-contract tests to files already in the
+  subset). It does **not** include `test_false_positive_evidence_gate.py` or
+  `test_exhibition_suite.py`, so it does not by itself cover the catalog-signed work.
+- **Full suite** — the whole `tests/` tree: **915 tests collected by pytest**, and **618 by
+  unittest**, which does not collect the pytest-style LBS-1 modules.
+
+### Current results — Windows 11 host, commit `8642e6a`
+
+| Suite | Result | Evidence log |
+|---|---|---|
+| Release suite (17 files, 369 tests) | **366 passed, 3 skipped, 0 failed** (161.35 s) | [windows_release_suite_20261107.log](docs/releases/v3.1.0/logs/windows_release_suite_20261107.log) |
+| Full suite — pytest (915 collected) | **900 passed, 15 skipped, 0 failed**, 25 subtests (519.24 s) | [windows_full_suite_20261107.log](docs/releases/v3.1.0/logs/windows_full_suite_20261107.log) |
+| Full suite — unittest (618 tests) | **Ran 618 tests, OK (skipped=1)** (406.59 s) | [windows_unittest_20261107.log](docs/releases/v3.1.0/logs/windows_unittest_20261107.log) |
+| FP evidence gate (119 tests, run 2026-11-08) | **119 passed, 25 subtests passed, 0 failed** (9.04 s) | [windows_fp_evidence_gate_20261108.log](docs/releases/v3.1.0/logs/windows_fp_evidence_gate_20261108.log) |
+| Exhibition suite (51 tests) | **51 passed, 0 failed** in three consecutive runs (71.54 s, 38.03 s, 46.97 s) | [run 1](docs/releases/v3.1.0/logs/windows_exhibition_suite_20261107.log), [run 2](docs/releases/v3.1.0/logs/windows_exhibition_repeat_run2_20261107.log), [run 3](docs/releases/v3.1.0/logs/windows_exhibition_repeat_run3_20261107.log) |
+| Frozen-artifact isolation (16 tests) | **16 passed**; `sha256sum -c` reports **9/9 OK** | [windows_frozen_isolation_20261107.log](docs/releases/v3.1.0/logs/windows_frozen_isolation_20261107.log) |
+
+Skip accounting on Windows: the release suite's 3 skips are 2 × `inotify requires Linux`
+plus 1 environmental Tk guard (`test_scan_audit.py:270`, `Can't find a usable init.tcl`).
+The full suite's 15 skips are 12 environmental Tk guards in
+`test_command_center.py::TestCommandCenter3DCanvas` (all 12 pass in a fresh process),
+1 symlink-privilege guard (`test_integrity_upgrade.py:91`) and the same 2 inotify tests.
+The legitimate non-Tk skip baseline is therefore **3**. No skip decorator was added or
+altered, and no failure was suppressed.
+
+The pytest and unittest runs executed on the working tree that was recorded as commit
+`8642e6a`; the tracked tree was verified clean against `HEAD` afterwards. The release-suite
+re-run executed after the commit.
+
+### Kali Linux — historical (2026-10-30), not re-verified
 
 | Environment | Result | Notes |
 |---|---|---|
-| Kali 2026.1 (guest VM) | **355 passed, 4 skipped, 0 failed** (306.34 s) | Skips are platform-contract tests for non-Linux hosts |
-| Windows 11 (host) | **357 passed, 2 skipped, 0 failed** (188.97 s) | Skips are the two inotify tests |
+| Kali 2026.1 (guest VM) | **355 passed, 4 skipped, 0 failed** (306.34 s) | Release suite as it stood on 2026-10-30 (359 tests). Skips are platform-contract tests for non-Linux hosts |
+
+**Kali was not re-run for commit `8642e6a`.** The release suite has since grown by 10 tests,
+so that historical total no longer describes the current suite. No current Kali result is
+claimed, and none was fabricated.
+
+### Earlier Windows runs — historical (2026-10-30)
+
+| Run | Result | Notes |
+|---|---|---|
+| Windows 11 (host) | 357 passed, 2 skipped, 0 failed (188.97 s) | 359-test suite; superseded by the 2026-11-07 re-run above |
 | Windows 11 (earlier run) | 356 passed, 3 skipped, 0 failed (167.12 s) | One extra skip: a Tk-dependent audit test could not get a display |
 | Windows 11 (alternate run) | 355 passed, 3 skipped, **1 failed** | Tk teardown flake `invalid command name "tcl_findLibrary"` in `test_dashboard_3d_core_live_state_transitions`; the test passes in isolation |
 
-Additional verified evidence:
+Additional verified evidence (Kali audit, 2026-10-30 — historical):
 
 - Five mocked error scenarios (process failure, model-load failure, NaN vector, missing
   sensors, ML exception) — all non-`SAFE`, none fabricated a probability.
@@ -179,7 +255,9 @@ Additional verified evidence:
   (34.3 s of the 36.9 s total was one-time sklearn warm-up).
 - Process-only scan: 65 processes, 0 errors, `SAFE`, p = 0.29, 1.24 s.
 - GUI QUICK scan on Kali: 4/19 sensors unavailable → `INCONCLUSIVE — LIMITED COVERAGE`.
-- 9 frozen artifact hashes re-verified unchanged.
+- 9 frozen artifact hashes verified against the current tree: **9/9 OK**. The
+  `scanner/live_scanner.py` entry was re-pinned on 2026-11-07; the other 8 are unchanged
+  from the 2026-10-30 record.
 
 Full details, screenshots and raw logs: [docs/releases/v3.1.0/README.md](docs/releases/v3.1.0/README.md).
 
@@ -188,7 +266,16 @@ Full details, screenshots and raw logs: [docs/releases/v3.1.0/README.md](docs/re
 `models/saved_model.pkl`, `models/scaler.pkl`, `models/metrics.json`, `ml/predictor.py`,
 `scanner/live_scanner.py`, `scanner/linux_processes.py`, `scanner/linux_telemetry.py`,
 `tests/test_lbs1_processes.py` and `LINUX_LBS1_IMPLEMENTATION_PLAN.md` match their recorded
-SHA-256 values (see the evidence index).
+SHA-256 values in
+[docs/releases/v3.1.0/frozen_artifacts.sha256](docs/releases/v3.1.0/frozen_artifacts.sha256)
+(`sha256sum -c` from the repository root: **9/9 OK**).
+
+One entry changed in v3.1.0: `scanner/live_scanner.py` moved from `fe34386f…` to
+`162a7497…` for the authorized catalog-signed Authenticode implementation. The same re-pin
+is recorded in `FROZEN_WINDOWS_HASHES` in `tests/lbs1_support.py`. The four ML artifacts,
+the 19-feature ordering and the 0.50/0.90 thresholds are byte-identical to v3.0.0. The
+2026-10-30 reports under `docs/releases/v3.1.0/` still quote `fe34386f…`; they are
+preserved unchanged as historical evidence of the pre-catalog tree.
 
 ---
 
@@ -251,7 +338,7 @@ SentinalMl/
 ├── guard/                  # filesystem monitoring
 ├── livemon/                # SOC telemetry
 ├── exhibition/             # integrity watchtower and scenario lab
-├── tests/                  # 359-test release suite
+├── tests/                  # full suite (915 pytest / 618 unittest); 369-test release subset
 ├── tools/lbs1/             # artifact verification and benchmark tools
 ├── packaging/linux/        # PyInstaller spec and AppImage build script
 └── docs/releases/v3.1.0/   # sanitized v3.1.0 evidence
@@ -268,5 +355,5 @@ MIT License.
 
 ---
 
-**SentinelML v3.1.0 — Kali Linux Compatibility** · builds on the unchanged
-[v3.0.0 release](https://github.com/vasu10-chowdary/SentinelML/releases/tag/v3.0.0)
+**SentinelML v3.1.0 — Kali Linux Compatibility and Catalog-Signed Verification** · builds on
+the unchanged [v3.0.0 release](https://github.com/vasu10-chowdary/SentinelML/releases/tag/v3.0.0)
