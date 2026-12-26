@@ -1,0 +1,416 @@
+{
+  "dataset": "CIC-MalMem-2022 (Benign vs Ransomware)",
+  "dataset_source": "https://www.unb.ca/cic/datasets/malmem-2022.html",
+  "selected_model": "Gradient Boosting",
+  "selected_features": [
+    "pslist.nproc",
+    "pslist.nppid",
+    "pslist.avg_threads",
+    "pslist.avg_handlers",
+    "dlllist.ndlls",
+    "dlllist.avg_dlls_per_proc",
+    "handles.nhandles",
+    "handles.avg_handles_per_proc",
+    "handles.nfile",
+    "handles.nevent",
+    "handles.ndesktop",
+    "handles.nkey",
+    "handles.nthread",
+    "handles.ndirectory",
+    "handles.nsemaphore",
+    "handles.ntimer",
+    "handles.nsection",
+    "handles.nmutant",
+    "ldrmodules.not_in_load",
+    "ldrmodules.not_in_init",
+    "ldrmodules.not_in_mem",
+    "ldrmodules.not_in_load_avg",
+    "ldrmodules.not_in_init_avg",
+    "ldrmodules.not_in_mem_avg",
+    "malfind.ninjections",
+    "malfind.commitCharge",
+    "malfind.protection",
+    "malfind.uniqueInjections",
+    "psxview.not_in_pslist",
+    "psxview.not_in_eprocess_pool",
+    "psxview.not_in_ethread_pool",
+    "psxview.not_in_pspcid_list",
+    "psxview.not_in_csrss_handles",
+    "psxview.not_in_session",
+    "psxview.not_in_deskthrd",
+    "psxview.not_in_pslist_false_avg",
+    "psxview.not_in_eprocess_pool_false_avg",
+    "psxview.not_in_ethread_pool_false_avg",
+    "psxview.not_in_pspcid_list_false_avg",
+    "psxview.not_in_csrss_handles_false_avg",
+    "psxview.not_in_session_false_avg",
+    "psxview.not_in_deskthrd_false_avg",
+    "modules.nmodules",
+    "svcscan.nservices",
+    "svcscan.kernel_drivers",
+    "svcscan.fs_drivers",
+    "svcscan.process_services",
+    "svcscan.shared_process_services",
+    "svcscan.nactive",
+    "callbacks.ncallbacks",
+    "callbacks.nanonymous",
+    "callbacks.ngeneric"
+  ],
+  "dropped_zero_variance_features": [
+    "pslist.nprocs64bit",
+    "handles.nport",
+    "svcscan.interactive_process_services"
+  ],
+  "raw_feature_count": 55,
+  "split_protocol": {
+    "ransomware_grouping": "GroupShuffleSplit by executable SHA256 hash (0 shared test/train hashes)",
+    "benign_deduplication": "Exact duplicate feature vectors removed prior to 80/20 split",
+    "train_rows": 30984,
+    "train_benign": 23384,
+    "train_ransomware": 7600,
+    "train_unique_ransom_hashes": 797,
+    "test_rows": 7770,
+    "test_benign": 5847,
+    "test_ransomware": 1923,
+    "test_unique_ransom_hashes": 200
+  },
+  "scaler_mean": [
+    42.167151,
+    14.15721,
+    11.943364,
+    266.718033,
+    1951.502582,
+    46.282708,
+    11246.355603,
+    269.170828,
+    1004.735154,
+    3937.111541,
+    45.648722,
+    828.466757,
+    1034.942196,
+    104.073909,
+    721.481539,
+    136.333172,
+    350.494546,
+    344.743771,
+    68.376323,
+    107.842951,
+    68.377776,
+    0.034961,
+    0.055705,
+    0.034963,
+    6.337077,
+    537.380616,
+    38.36038,
+    1.612535,
+    1.73567,
+    0.001259,
+    2.175736,
+    1.741479,
+    6.17835,
+    3.735605,
+    8.153369,
+    0.037831,
+    7.8e-05,
+    0.045232,
+    0.03797,
+    0.137556,
+    0.083955,
+    0.182744,
+    137.976504,
+    392.74319,
+    221.665989,
+    25.995288,
+    25.653208,
+    117.426188,
+    122.947812,
+    87.212529,
+    0.000645,
+    7.999806
+  ],
+  "scaler_scale": [
+    5.680867,
+    2.448351,
+    1.482205,
+    145.579517,
+    303.956938,
+    5.33464,
+    6227.599775,
+    194.532068,
+    4629.689668,
+    737.99641,
+    4.921547,
+    138.543525,
+    221.387595,
+    9.184258,
+    84.872139,
+    13.128068,
+    117.793333,
+    68.663506,
+    18.531372,
+    21.375097,
+    18.529787,
+    0.00926,
+    0.010431,
+    0.009265,
+    10.774059,
+    3411.473542,
+    64.650307,
+    1.906214,
+    3.033567,
+    0.035456,
+    4.814337,
+    3.068287,
+    4.814492,
+    3.033561,
+    4.931081,
+    0.058414,
+    0.001149,
+    0.069268,
+    0.059453,
+    0.06365,
+    0.055882,
+    0.063855,
+    0.151473,
+    4.598709,
+    2.177022,
+    0.191252,
+    1.547141,
+    1.476549,
+    2.573541,
+    2.947292,
+    0.025398,
+    0.013914
+  ],
+  "model_comparison": {
+    "Random Forest": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": 1.0,
+      "confusion_matrix": {
+        "tn": 5847,
+        "fp": 0,
+        "fn": 0,
+        "tp": 1923
+      },
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0,
+      "brier_score": 5.5e-05,
+      "ece": 0.000378,
+      "calibration_bins": [
+        {
+          "mean_pred": 0.0001,
+          "frac_pos": 0.0
+        },
+        {
+          "mean_pred": 0.345,
+          "frac_pos": 0.0
+        },
+        {
+          "mean_pred": 0.605,
+          "frac_pos": 1.0
+        },
+        {
+          "mean_pred": 0.79,
+          "frac_pos": 1.0
+        },
+        {
+          "mean_pred": 0.85,
+          "frac_pos": 1.0
+        },
+        {
+          "mean_pred": 0.9994,
+          "frac_pos": 1.0
+        }
+      ],
+      "train_seconds": 2.391
+    },
+    "Logistic Regression": {
+      "accuracy": 0.999743,
+      "precision": 0.998961,
+      "recall": 1.0,
+      "f1_score": 0.99948,
+      "roc_auc": 0.999999,
+      "confusion_matrix": {
+        "tn": 5845,
+        "fp": 2,
+        "fn": 0,
+        "tp": 1923
+      },
+      "false_positive_rate": 0.000342,
+      "false_negative_rate": 0.0,
+      "brier_score": 0.000307,
+      "ece": 0.000582,
+      "calibration_bins": [
+        {
+          "mean_pred": 0.0001,
+          "frac_pos": 0.0
+        },
+        {
+          "mean_pred": 0.2517,
+          "frac_pos": 0.0
+        },
+        {
+          "mean_pred": 0.4419,
+          "frac_pos": 0.0
+        },
+        {
+          "mean_pred": 0.629,
+          "frac_pos": 0.0
+        },
+        {
+          "mean_pred": 0.7483,
+          "frac_pos": 1.0
+        },
+        {
+          "mean_pred": 0.8717,
+          "frac_pos": 1.0
+        },
+        {
+          "mean_pred": 0.9994,
+          "frac_pos": 0.9995
+        }
+      ],
+      "train_seconds": 0.096
+    },
+    "Gradient Boosting": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": 1.0,
+      "confusion_matrix": {
+        "tn": 5847,
+        "fp": 0,
+        "fn": 0,
+        "tp": 1923
+      },
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0,
+      "brier_score": 8e-06,
+      "ece": 5.4e-05,
+      "calibration_bins": [
+        {
+          "mean_pred": 0.0,
+          "frac_pos": 0.0
+        },
+        {
+          "mean_pred": 0.242,
+          "frac_pos": 0.0
+        },
+        {
+          "mean_pred": 1.0,
+          "frac_pos": 1.0
+        }
+      ],
+      "train_seconds": 27.105
+    }
+  },
+  "leave_one_family_out_rf": {
+    "Ako": {
+      "test_ransom_rows": 2000,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "f1_score": 1.0,
+      "brier_score": 6.5e-05
+    },
+    "Conti": {
+      "test_ransom_rows": 1987,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "f1_score": 1.0,
+      "brier_score": 0.000107
+    },
+    "Maze": {
+      "test_ransom_rows": 1754,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "f1_score": 1.0,
+      "brier_score": 0.000179
+    },
+    "Pysa": {
+      "test_ransom_rows": 1657,
+      "recall": 0.998793,
+      "fpr": 0.0,
+      "f1_score": 0.999396,
+      "brier_score": 0.000238
+    },
+    "Shade": {
+      "test_ransom_rows": 2125,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "f1_score": 1.0,
+      "brier_score": 4.6e-05
+    }
+  },
+  "leakage_and_bias_audit": {
+    "selection_method": "train_inner_grouped_validation_no_test_peeking",
+    "inner_validation_scores": {
+      "Random Forest": {
+        "accuracy": 0.999839,
+        "f1_score": 0.999671,
+        "brier_score": 0.000203
+      },
+      "Logistic Regression": {
+        "accuracy": 0.999677,
+        "f1_score": 0.999343,
+        "brier_score": 0.000309
+      },
+      "Gradient Boosting": {
+        "accuracy": 0.999839,
+        "f1_score": 0.999671,
+        "brier_score": 0.000161
+      }
+    },
+    "duplicate_and_conflict_counts": {
+      "raw_benign_rows": 29298,
+      "raw_ransomware_rows": 9791,
+      "exact_duplicate_benign_dropped": 67,
+      "exact_duplicate_ransomware_dropped": 268,
+      "conflicting_label_vectors_exact": 0,
+      "conflicting_label_vectors_rounded_2dp": 0
+    },
+    "cross_split_exact_overlap": 0,
+    "cross_split_sha256_hash_overlap": 0,
+    "contiguous_benign_block_rf": {
+      "accuracy": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0,
+      "confusion_matrix": {
+        "tn": 5847,
+        "fp": 0,
+        "fn": 0,
+        "tp": 1923
+      }
+    },
+    "top_single_feature_aucs": [
+      {
+        "feature": "dlllist.avg_dlls_per_proc",
+        "auc": 0.999
+      },
+      {
+        "feature": "svcscan.nservices",
+        "auc": 0.99662
+      },
+      {
+        "feature": "svcscan.shared_process_services",
+        "auc": 0.99581
+      },
+      {
+        "feature": "svcscan.kernel_drivers",
+        "auc": 0.99542
+      },
+      {
+        "feature": "handles.avg_handles_per_proc",
+        "auc": 0.99284
+      }
+    ]
+  },
+  "limitations": [
+    "CIC-MalMem-2022 captures offline Volatility 2 memory forensics dumps on Windows 7 SP1 x64 VMs, NOT live Ring-3 Windows 11 psutil scans.",
+    "Public Benign rows in MalMem2022.csv share Filename='Benign' without VM-run session IDs; exact feature duplicates were removed, though temporal snapshot correlation across benign VM dumps may remain.",
+    "Incompatible with SentinelML's live 19-feature psutil telemetry; use ONLY with pre-extracted CIC-MalMem-2022 CSV telemetry."
+  ]
+}

@@ -1,0 +1,38 @@
+﻿dist\SentinelML_Diag.exe : Traceback (most recent call last):
+At line:1 char:1
++ dist\SentinelML_Diag.exe 2>&1 | Out-File -FilePath "diag_output.txt"  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "diag_test.py", line 25, in <module>
+    m = __import__(mod)
+ModuleNotFoundError: No module named 'typing_extensions'
+=== SENTINELML EXE DIAGNOSTIC ===
+Python: 3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]
+Frozen: True
+sys._MEIPASS: C:\Users\vasur\AppData\Local\Temp\_MEI00001f382
+
+OK: requests (2.34.2)
+
+OK: urllib3 (2.7.0)
+
+OK: certifi (2026.07.22)
+
+OK: charset_normalizer (3.5.1)
+
+OK: idna (3.19)
+
+FAIL: typing_extensions
+
+OK: ai.provider (no-version)
+
+OK: ai.sentinel_ai (no-version)
+
+OK: gui.pages.sentinel_ai_page (no-version)
+
+
+=== Testing requests.post (HTTPS) ===
+HTTP status: 404
+
+=== DONE ===

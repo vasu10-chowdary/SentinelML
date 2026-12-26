@@ -1,0 +1,20 @@
+SentinelML V2 -€” Unhandled Exception
+============================================================
+Traceback (most recent call last):
+  File "C:\Users\vasur\Desktop\SentinalMl\app.py", line 126, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\vasur\Desktop\SentinalMl\app.py", line 91, in main
+    app = MainWindow()
+  File "C:\Users\vasur\Desktop\SentinalMl\gui\main_window.py", line 185, in __init__
+    self._build_pages()
+    ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vasur\Desktop\SentinalMl\gui\main_window.py", line 408, in _build_pages
+    frame = cls(self, config=self._config)
+  File "C:\Users\vasur\Desktop\SentinalMl\gui\pages\sentinel_ai_page.py", line 14, in __init__
+    self._build()
+    ~~~~~~~~~~~^^
+  File "C:\Users\vasur\Desktop\SentinalMl\gui\pages\sentinel_ai_page.py", line 33, in _build
+    text_color=C["blue"],
+               ~^^^^^^^^
+KeyError: 'blue'

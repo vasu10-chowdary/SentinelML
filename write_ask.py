@@ -1,0 +1,68 @@
+﻿with open("ai/sentinel_ai.py", "r", encoding="utf-8", errors="ignore") as f:
+    lines = f.readlines()
+
+# Replace lines 158-178 (the ask() method)
+new_ask_lines = [
+    "    def ask(self, question: str, scan_result=None) -> str:\n",
+    "        if not self.provider or self.status != \"READY\":\n",
+    "            return \"SentinelAI is currently unavailable.\"\n",
+    "\n",
+    "        ctx = \"No active scan data available. The user has not completed a scan yet.\"\n",
+    "        if scan_result:\n",
+    "            try:\n",
+    "                ctx = (\n",
+    "                    f\"Scan State: {scan_result.state.value}\\n\"\n",
+    "                    f\"Threat Level: {getattr(scan_result, 'threat_level', 'Unknown')}\\n\"\n",
+    "                    f\"ML Executed: {getattr(scan_result, 'ml_executed', False)}\\n\"\n",
+    "                )\n",
+    "                if getattr(scan_result, 'ml_executed', False):\n",
+    "                    ctx += f\"ML Probability (malicious): {getattr(scan_result, 'ml_probability', 0.0):.4f}\\n\"\n",
+    "                ctx += (\n",
+    "                    f\"Files Inspected: {getattr(scan_result, 'files_inspected', 0)}\\n\"\n",
+    "                    f\"Processes Analyzed: {getattr(scan_result, 'processes_analyzed', 0)}\\n\"\n",
+    "                    f\"Scan Duration: {getattr(scan_result, 'elapsed_seconds', 0.0):.1f}s\\n\"\n",
+    "                )\n",
+    "                features = getattr(scan_result, '_features', None)\n",
+    "                if features is not None and hasattr(features, 'shape') and features.shape == (1, 19):\n",
+    "                    f_list = features[0].tolist()\n",
+    "                    FEATURE_NAMES = [\n",
+    "                        \"total_processes\", \"suspicious_process_count\", \"avg_entropy\",\n",
+    "                        \"max_entropy\", \"high_entropy_region_count\", \"malfind_injection_count\",\n",
+    "                        \"crypto_dll_count\", \"cmd_vssadmin_count\", \"network_connection_count\",\n",
+    "                        \"unique_external_ips\", \"file_handle_count\", \"registry_handle_count\",\n",
+    "                        \"orphan_process_count\", \"powershell_process_count\",\n",
+    "                        \"unsigned_module_count\", \"suspicious_mutex_count\",\n",
+    "                        \"abnormal_privilege_count\", \"suspicious_thread_count\",\n",
+    "                        \"defender_tampering_count\"\n",
+    "                    ]\n",
+    "                    ctx += \"\\nExtracted ML Features (19):\\n\"\n",
+    "                    for name, val in zip(FEATURE_NAMES, f_list):\n",
+    "                        ctx += f\"  {name}: {val:.2f}\\n\"\n",
+    "                if getattr(scan_result, 'error_message', None):\n",
+    "                    ctx += f\"\\nScan Errors: {scan_result.error_message}\\n\"\n",
+    "            except Exception:\n",
+    "                pass\n",
+    "\n",
+    "        history_str = \"\\n\".join([f\"{role}: {msg}\" for role, msg in self.history[-6:]])  # keep last 3 turns\n",
+    "        prompt = (\n",
+    "            f\"Context from SentinelML:\\n{ctx}\\n\"\n",
+    "            f\"Conversation History:\\n{history_str}\\n\\n\"\n",
+    "            f\"User Question: {question}\\n\\n\"\n",
+    "            \"Answer based strictly on the provided scan data. \"\n",
+    "            \"Do not fabricate scan values. If no scan data is available, say so explicitly. \"\n",
+    "            \"Do not override or second-guess the SentinelML classification. Keep responses concise and professional.\"\n",
+    "        )\n",
+    "        self.history.append((\"User\", question))\n",
+    "        success, response = self.provider.generate(prompt, self.system_prompt)\n",
+    "        if success:\n",
+    "            self.history.append((\"SentinelAI\", response))\n",
+    "            return response\n",
+    "        return (f\"SENTINELAI TEMPORARILY UNAVAILABLE\\n\\nThe AI model is temporarily unavailable due to provider capacity or connectivity issues.\"\n",
+    "                f\"\\n\\nReason: {response}\\n\\nYour SentinelML detection result is unaffected.\")\n",
+]
+
+# Replace lines 158-178 (0-indexed)
+new_lines = lines[:158] + new_ask_lines + lines[179:]
+with open("ai/sentinel_ai.py", "w", encoding="utf-8") as f:
+    f.writelines(new_lines)
+print("Updated ask() in sentinel_ai.py")

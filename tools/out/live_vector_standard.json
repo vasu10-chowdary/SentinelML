@@ -1,0 +1,21 @@
+{
+  "total_processes": 338.0,
+  "suspicious_process_count": 0.0,
+  "avg_entropy": 4.788118779994498,
+  "max_entropy": 5.890058911578898,
+  "high_entropy_region_count": 0.0,
+  "malfind_injection_count": 2.0,
+  "crypto_dll_count": 165.0,
+  "cmd_vssadmin_count": 3.0,
+  "network_connection_count": 183.0,
+  "unique_external_ips": 45.0,
+  "file_handle_count": 167553.0,
+  "registry_handle_count": 74.0,
+  "orphan_process_count": 14.0,
+  "powershell_process_count": 1.0,
+  "unsigned_module_count": 5.0,
+  "suspicious_mutex_count": 19.0,
+  "abnormal_privilege_count": 4.0,
+  "suspicious_thread_count": 3.0,
+  "defender_tampering_count": 0.0
+}
