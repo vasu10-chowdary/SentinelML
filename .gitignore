@@ -1,0 +1,15 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Build outputs
+build/
+dist/
+tools/out/
+release_backups/
+
+# Virtual environments
+.venv-build/
+.venv/
+venv/

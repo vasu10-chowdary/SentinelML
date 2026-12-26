@@ -1,0 +1,241 @@
+[
+  {
+    "id": "9f602ff5-5e9b-43a5-b23d-2be47acb09fd",
+    "timestamp": "2026-08-24T20:39:32.719666",
+    "severity": "INFO",
+    "category": "test",
+    "title": "Thread 0 Alert 0",
+    "message": "Message from thread 0",
+    "source": "thread_0",
+    "metadata": {},
+    "status": "new"
+  },
+  {
+    "id": "3ed840f7-c734-47ef-a8f4-40e94ad55499",
+    "timestamp": "2026-08-24T20:39:32.720329",
+    "severity": "INFO",
+    "category": "test",
+    "title": "Thread 1 Alert 0",
+    "message": "Message from thread 1",
+    "source": "thread_1",
+    "metadata": {},
+    "status": "new"
+  },
+  {
+    "id": "20cf3688-59a4-4c8b-bd10-7f3bda3dc92c",
+    "timestamp": "2026-08-24T20:39:32.720890",
+    "severity": "INFO",
+    "category": "test",
+    "title": "Thread 2 Alert 0",
+    "message": "Message from thread 2",
+    "source": "thread_2",
+    "metadata": {},
+    "status": "new"
+  },
+  {
+    "id": "0901ff5c-8c53-439f-a42d-eb8add5e33b8",
+    "timestamp": "2026-08-24T20:39:32.724997",
+    "severity": "INFO",
+    "category": "test",
+    "title": "Thread 0 Alert 1",
+    "message": "Message from thread 0",
+    "source": "thread_0",
+    "metadata": {},
+    "status": "new"
+  },
+  {
+    "id": "af645442-5170-4cbb-94fa-e46d7a60a2ae",
+    "timestamp": "2026-08-24T20:39:32.789362",
+    "severity": "INFO",
+    "category": "test",
+    "title": "Thread 1 Alert 1",
+    "message": "Message from thread 1",
+    "source": "thread_1",
+    "metadata": {},
+    "status": "new"
+  },
+  {
+    "id": "f0cf4606-de42-416c-b03a-0cdef93a1451",
+    "timestamp": "2026-08-24T20:39:32.815104",
+    "severity": "INFO",
+    "category": "test",
+    "title": "Thread 2 Alert 1",
+    "message": "Message from thread 2",
+    "source": "thread_2",
+    "metadata": {},
+    "status": "new"
+  },
+  {
+    "id": "05b90646-9f9b-4829-ab51-4041a38db8d2",
+    "timestamp": "2026-08-24T20:39:32.845594",
+    "severity": "INFO",
+    "category": "test",
+    "title": "Thread 0 Alert 2",
+    "message": "Message from thread 0",
+    "source": "thread_0",
+    "metadata": {},
+    "status": "new"
+  },
+  {
+    "id": "d7d20a74-aa5a-4700-8d37-344db1e71302",
+    "timestamp": "2026-08-24T20:39:32.870224",
+    "severity": "INFO",
+    "category": "test",
+    "title": "Thread 1 Alert 2",
+    "message": "Message from thread 1",
+    "source": "thread_1",
+    "metadata": {},
+    "status": "new"
+  },
+  {
+    "id": "638ea9a6-3f8e-41bd-b656-53c9eb51d5f4",
+    "timestamp": "2026-08-24T20:39:32.895031",
+    "severity": "INFO",
+    "category": "test",
+    "title": "Thread 2 Alert 2",
+    "message": "Message from thread 2",
+    "source": "thread_2",
+    "metadata": {},
+    "status": "new"
+  },
+  {
+    "id": "2454659e-aff2-48a2-959e-fd3936b23d9c",
+    "timestamp": "2026-08-24T20:39:32.917827",
+    "severity": "INFO",
+    "category": "test",
+    "title": "Thread 0 Alert 3",
+    "message": "Message from thread 0",
+    "source": "thread_0",
+    "metadata": {},
+    "status": "new"
+  },
+  {
+    "id": "e1ad6ced-1198-43fc-be33-b5898a429aa1",
+    "timestamp": "2026-08-24T20:39:32.950683",
+    "severity": "INFO",
+    "category": "test",
+    "title": "Thread 1 Alert 3",
+    "message": "Message from thread 1",
+    "source": "thread_1",
+    "metadata": {},
+    "status": "new"
+  },
+  {
+    "id": "9ebcf248-b63a-4e7a-8830-669a01055a94",
+    "timestamp": "2026-08-24T20:39:32.996339",
+    "severity": "INFO",
+    "category": "test",
+    "title": "Thread 2 Alert 3",
+    "message": "Message from thread 2",
+    "source": "thread_2",
+    "metadata": {},
+    "status": "new"
+  },
+  {
+    "id": "94f5fc2a-1115-4938-8144-2b1e4b493892",
+    "timestamp": "2026-08-24T20:39:33.042401",
+    "severity": "INFO",
+    "category": "test",
+    "title": "Thread 0 Alert 4",
+    "message": "Message from thread 0",
+    "source": "thread_0",
+    "metadata": {},
+    "status": "new"
+  },
+  {
+    "id": "e49d4d34-221e-48ee-8f2f-ec0c61e6a2c6",
+    "timestamp": "2026-08-24T20:39:33.076351",
+    "severity": "INFO",
+    "category": "test",
+    "title": "Thread 1 Alert 4",
+    "message": "Message from thread 1",
+    "source": "thread_1",
+    "metadata": {},
+    "status": "new"
+  },
+  {
+    "id": "f5f71318-fd8e-4439-829a-f24cda8f86dd",
+    "timestamp": "2026-08-24T20:39:33.102410",
+    "severity": "INFO",
+    "category": "test",
+    "title": "Thread 2 Alert 4",
+    "message": "Message from thread 2",
+    "source": "thread_2",
+    "metadata": {},
+    "status": "new"
+  },
+  {
+    "id": "b5f2f71f-777a-4d3a-a733-887ec4190b5b",
+    "timestamp": "2026-08-24T20:47:40.853844",
+    "severity": "HIGH",
+    "category": "scanner",
+    "title": "WARNING Detected",
+    "message": "Threat detected with 79.0% probability",
+    "source": "IntegrationTest",
+    "metadata": {
+      "probability": 0.79,
+      "features_count": 19
+    },
+    "status": "new"
+  },
+  {
+    "id": "7abfa43d-e256-4a46-b157-b24d216b7eb7",
+    "timestamp": "2026-08-25T15:44:18.117670",
+    "severity": "HIGH",
+    "category": "scanner",
+    "title": "Suspicious Activity Detected",
+    "message": "Suspicious Activity Detected with 60.0% confidence. Scanned 45635 files, 6927 directories, and 295 processes. Found 802 suspicious files. ",
+    "source": "Fast Live Scan",
+    "metadata": {
+      "threat_level": "WARNING",
+      "probability": 0.6,
+      "scan_id": 1,
+      "files_scanned": 45635,
+      "dirs_scanned": 6927,
+      "processes_scanned": 295,
+      "elapsed_seconds": 9.122273206710815,
+      "suspicious_file_count": 802
+    },
+    "status": "new"
+  },
+  {
+    "id": "60b44214-cf06-4b77-a60b-b4b9e566adf1",
+    "timestamp": "2026-08-30T14:17:29.206192",
+    "severity": "HIGH",
+    "category": "scanner",
+    "title": "Suspicious Activity Detected",
+    "message": "Suspicious Activity Detected with 60.0% confidence. Scanned 45810 files, 7038 directories, and 334 processes. Found 775 suspicious files. ",
+    "source": "Fast Live Scan",
+    "metadata": {
+      "threat_level": "WARNING",
+      "probability": 0.6,
+      "scan_id": 1,
+      "files_scanned": 45810,
+      "dirs_scanned": 7038,
+      "processes_scanned": 334,
+      "elapsed_seconds": 33.094531536102295,
+      "suspicious_file_count": 775
+    },
+    "status": "new"
+  },
+  {
+    "id": "bfe8731f-1b1c-4eec-beff-facdfa78e946",
+    "timestamp": "2026-09-13T15:38:42.349219",
+    "severity": "HIGH",
+    "category": "scanner",
+    "title": "Suspicious Activity Detected",
+    "message": "Suspicious Activity Detected with 58.0% confidence. Scanned 48823 files, 7397 directories, and 292 processes. Found 820 suspicious files. ",
+    "source": "Fast Live Scan",
+    "metadata": {
+      "threat_level": "WARNING",
+      "probability": 0.58,
+      "scan_id": 1,
+      "files_scanned": 48823,
+      "dirs_scanned": 7397,
+      "processes_scanned": 292,
+      "elapsed_seconds": 30.234888792037964,
+      "suspicious_file_count": 820
+    },
+    "status": "new"
+  }
+]
